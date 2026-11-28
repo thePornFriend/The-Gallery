@@ -193,6 +193,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       document.body.style.transition = `background-color ${bgTransition}`;
       document.body.style.backgroundColor = bgColor;
+      const filterElement = document.querySelector('.filter');
+      if (filterElement) {
+        filterElement.style.transition = `background-color ${bgTransition}`;
+        filterElement.style.backgroundColor = bgColor;
+      }
       chiaroLayer.style.opacity = (state.chiaroscuroActive && !(state.colorFilter.colorActive || state.colorFilter.lumActive)) ? '1' : '0';
     }
 
