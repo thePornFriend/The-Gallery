@@ -7,7 +7,7 @@
 // 2. PARSEUR TEXTE BRUT (parseRawTxtToHtml)
 //    - Lit les fichiers .txt.
 //    - Laisse passer les balises HTML brutes (qui commencent par '<').
-//    - Reconstruit les balises <img> à partir du format brut (data-1, poid, data-2, data-clr, url).
+//    - Reconstruit les balises <img> à partir du format brut (data-1, data-2, poids, url).
 //    - Gère les modificateurs d'actrices (+) et (-).
 //    - Transforme 'src' en 'data-src' si data-weight="heavy" (pour le lazy loading).
 //
@@ -41,6 +41,20 @@ document.addEventListener("DOMContentLoaded", async () => {
       const lines = rawText.split('\n');
       let htmlOutput = '';
       let currentData1 = '';
+      
+      // Fonction utilitaire pour appliquer un (+) ou (-) sans nom à toutes les actrices
+      function applyModToAll(dataString, mod) {
+          let acts = dataString.split(',');
+          acts = acts.map(a => {
+              let trimmed = a.trim();
+              // On n'applique le mod que si l'actrice n'est pas déjà modifiée
+              if (trimmed && !trimmed.startsWith('(+)') && !trimmed.startsWith('(-)')) {
+                  return `(${mod})${trimmed}`;
+              }
+              return trimmed;
+          });
+          return acts.join(', ');
+      }
       
       lines.forEach((line, index) => {
           const trimmed = line.trim();
@@ -89,42 +103,48 @@ document.addEventListener("DOMContentLoaded", async () => {
                   if (parts.length > 0) data2 = parts.shift();
                   if (parts.length > 0) dataClr = parts.shift();
                   
-                  // --- TRAITEMENT DES ACTRICES (LOGIQUE EXISTANTE) ---
+                  // --- TRAITEMENT DES ACTRICES ---
                   if (actressesBlock) {
                       let blocks = [actressesBlock];
                       while (blocks.length > 0) {
                           let block = blocks[0].trim();
 
+                          // Cas 1 : Le bloc entier est juste "(+)" ou "(-)"
                           if (block === '(+)' || block === '(-)') {
                               let mod = block[1];
-                              localData1 = localData1.replace(/^\s*([^,-]+)/, `(${mod})$1`);
+                              localData1 = applyModToAll(localData1, mod);
                               blocks.shift();
                               continue;
                           }
 
-                          let matchNum = block.match(/^\(([+-])\)(\d.*)/);
-                          if (matchNum) {
-                              let mod = matchNum[1];
-                              let rest = matchNum[2].trim();
-                              localData1 = localData1.replace(/^\s*([^,-]+)/, `(${mod})$1`);
-                              blocks[0] = rest;
-                              break; 
-                          }
-
+                          // Cas 2 : Le bloc contient des noms spécifiques et/ou des modificateurs globaux
                           if (block.includes('(+)') || block.includes('(-)')) {
                               let actressMods = block.split(',').map(s => s.trim());
+                              let globalMod = null; // Pour stocker un (+) ou (-) sans nom
+
                               actressMods.forEach(item => {
                                   const itemMatch = item.match(/^\(([+-])\)(.*)/);
                                   if (itemMatch) {
                                       let itemMod = itemMatch[1];
                                       let itemName = itemMatch[2].trim();
+                                      
                                       if (itemName !== '') {
+                                          // Modificateur avec nom : on remplace spécifiquement
                                           const escapedName = itemName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                                           const regex = new RegExp(`(?<=^|,)\\s*${escapedName}\\s*(?=,|$|-)`, 'i');
                                           localData1 = localData1.replace(regex, `(${itemMod})${itemName}`);
+                                      } else {
+                                          // Modificateur sans nom : on le garde en mémoire pour l'appliquer aux autres
+                                          globalMod = itemMod; 
                                       }
                                   }
                               });
+
+                              // Si on a trouvé un "(+)" ou "(-)" sans nom dans la liste, on l'applique aux restantes
+                              if (globalMod) {
+                                  localData1 = applyModToAll(localData1, globalMod);
+                              }
+
                               blocks.shift();
                               continue; 
                           }
@@ -304,4 +324,4 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadGalleryFromTxt();
 });
 
-console.log("main > Re-PARSING");
+console.log("main > (+) empty RULE");
