@@ -1,3 +1,30 @@
+// ==========================================
+// SOMMAIRE DE MAIN.JS
+// ==========================================
+// 1. INITIALISATION GLOBALE
+//    - Déclaration des variables globales (allMediaData, heavyMediaData, lightMediaData).
+//
+// 2. PARSEUR TEXTE BRUT (parseRawTxtToHtml)
+//    - Lit les fichiers .txt.
+//    - Laisse passer les balises HTML brutes (qui commencent par '<').
+//    - Reconstruit les balises <img> à partir du format brut (data-1, data-2, poids, url).
+//    - Gère les modificateurs d'actrices (+) et (-).
+//    - Transforme 'src' en 'data-src' si data-weight="heavy" (pour le lazy loading).
+//
+// 3. CHARGEMENT DE LA GALERIE (loadGalleryFromTxt)
+//    - Fetch les fichiers .txt listés dans lists.js (ou test.txt en mode test).
+//    - Injecte le HTML généré dans un div temporaire.
+//    - Sépare les médias légers (affichés immédiatement) des médias lourds (data-src).
+//    - Appelle initApp() avec toutes les données.
+//
+// 4. INITIALISATION & MISE À JOUR GLOBALE (initApp)
+//    - Gère le fond d'écran dynamique (updateBodyBackground) : Néon, Chiaroscuro, Filtre Couleur.
+//    - Injecte le fond dynamique dans le panneau de filtre (.filter).
+//    - Lance toutes les fonctions d'initialisation des filtres (createFilterCheckboxes, etc.).
+//    - Expose window.refreshFiltersAndGallery() pour que filters.js puisse recharger la galerie.
+//    - Gère le bouton global "Load all heavy".
+// ==========================================
+
 document.addEventListener("DOMContentLoaded", async () => {
   const gallery = document.getElementById("gallery");
   
