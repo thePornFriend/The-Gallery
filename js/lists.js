@@ -13,8 +13,10 @@ window.GALLERY_TXT_FILES = [
     // '010.txt', '011.txt', '012.txt', '013.txt', '099.txt', 
     // '100.txt', '105.txt', '110.txt', '120.txt'    
     'video.txt',
-//JJV
+//Jules Jordan Video
     'JJV/Jules Jordan Video_2020_2025', 
+// Nubile Films & Nubiles Porn
+    'NF & NP/NF_2020_2025',
 // VMG/BLACKED
     'VMG/Blacked_2025_2026.txt', 'VMG/Blacked_2014_2015_2016.txt',
 // VMG/TUSHY
@@ -90,4 +92,4 @@ window.MAIN_ACTRESSES = [
     // Ajoute ici tes actrices "principales"
 ];
 
-console.log("lists > JJV v2");
+console.log("lists > data/NF & NP/NF_2020_2025");
