@@ -69,7 +69,7 @@ window.MAIN_ACTRESSES = [
     "Cadence Lux",
     "Connie Carter","Cory Chase",
     "Dani Daniels",
-    "Ellie Nova",
+    "Eliza Ibarra","Ellie Nova",
     "Emma Hix","Eve Sweet",
     "Gianna Dior",
     "Hailey Rose",
