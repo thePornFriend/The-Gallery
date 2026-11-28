@@ -206,20 +206,20 @@
     opacity: 1;
 }
 .filter-modal.peek-mode.peek-tl .filter {
-    -webkit-mask-image: radial-gradient(circle at top left, black 20%, transparent 60%);
-    mask-image: radial-gradient(circle at top left, black 20%, transparent 60%);
+    -webkit-mask-image: radial-gradient(circle at top left, black 1.2%, transparent 28%);
+    mask-image: radial-gradient(circle at top left, black 1.2%, transparent 28%);
 }
 .filter-modal.peek-mode.peek-tr .filter {
-    -webkit-mask-image: radial-gradient(circle at top right, black 20%, transparent 60%);
-    mask-image: radial-gradient(circle at top right, black 20%, transparent 60%);
+    -webkit-mask-image: radial-gradient(circle at top right, black 1.2%, transparent 28%);
+    mask-image: radial-gradient(circle at top right, black 1.2%, transparent 28%);
 }
 .filter-modal.peek-mode.peek-bl .filter {
-    -webkit-mask-image: radial-gradient(circle at bottom left, black 20%, transparent 60%);
-    mask-image: radial-gradient(circle at bottom left, black 20%, transparent 60%);
+    -webkit-mask-image: radial-gradient(circle at bottom left, black 1.2%, transparent 28%);
+    mask-image: radial-gradient(circle at bottom left, black 1.2%, transparent 28%);
 }
 .filter-modal.peek-mode.peek-br .filter {
-    -webkit-mask-image: radial-gradient(circle at bottom right, black 20%, transparent 60%);
-    mask-image: radial-gradient(circle at bottom right, black 20%, transparent 60%);
+    -webkit-mask-image: radial-gradient(circle at bottom right, black 1.2%, transparent 28%);
+    mask-image: radial-gradient(circle at bottom right, black 1.2%, transparent 28%);
 }
 
 /* Actif : filtre complètement visible, pas de mask */
