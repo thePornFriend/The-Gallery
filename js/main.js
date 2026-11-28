@@ -7,7 +7,7 @@
 // 2. PARSEUR TEXTE BRUT (parseRawTxtToHtml)
 //    - Lit les fichiers .txt.
 //    - Laisse passer les balises HTML brutes (qui commencent par '<').
-//    - Reconstruit les balises <img> à partir du format brut (data-1, data-2, poids, url).
+//    - Reconstruit les balises <img> à partir du format brut (data-1, poid, data-2, data-clr, url).
 //    - Gère les modificateurs d'actrices (+) et (-).
 //    - Transforme 'src' en 'data-src' si data-weight="heavy" (pour le lazy loading).
 //
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   window.isHeavyLoaded = false;
 
   // ==========================================
-  // PARSEUR POUR LE FORMAT TEXTE BRUT (RÉSILIENT)
+  // PARSEUR POUR LE FORMAT TEXTE BRUT (RÈGLES STRICTES)
   // ==========================================
   function parseRawTxtToHtml(rawText) {
       const lines = rawText.split('\n');
@@ -47,11 +47,13 @@ document.addEventListener("DOMContentLoaded", async () => {
           if (!trimmed) return;
           
           try {
+              // On laisse passer les balises HTML brutes
               if (trimmed.startsWith('<')) {
                   htmlOutput += trimmed + '\n';
                   return;
               }
               
+              // Mise en mémoire du data-1
               if (trimmed.startsWith('data-1=')) {
                   currentData1 = trimmed.substring(7).trim();
                   if (currentData1.startsWith('"') && currentData1.endsWith('"')) {
@@ -60,65 +62,83 @@ document.addEventListener("DOMContentLoaded", async () => {
                   return;
               }
               
-              if (trimmed.startsWith('-')) {
+              // Règle 1 : La ligne commence par "-" ou "!"
+              if (trimmed.startsWith('-') || trimmed.startsWith('!')) {
+                  const isHeavy = trimmed.startsWith('!');
                   let content = trimmed.substring(1).trim();
                   let parts = content.split(';').map(p => p.trim());
                   
+                  // Règle 2 : Minimum 2 blocs
+                  if (parts.length < 2) return; 
+                  
+                  // Règle 4 : Dernier bloc = URL
                   let url = parts.pop();
                   if (!url) return; 
                   
-                  let blocks = parts;
                   let localData1 = currentData1; 
-
-                  // Gestion des modificateurs (+)/(-)
-                  while (blocks.length > 0) {
-                      let block = blocks[0].trim();
-
-                      if (block === '(+)' || block === '(-)') {
-                          let mod = block[1];
-                          localData1 = localData1.replace(/^\s*([^,-]+)/, `(${mod})$1`);
-                          blocks.shift();
-                          continue;
-                      }
-
-                      let matchNum = block.match(/^\(([+-])\)(\d.*)/);
-                      if (matchNum) {
-                          let mod = matchNum[1];
-                          let rest = matchNum[2].trim();
-                          localData1 = localData1.replace(/^\s*([^,-]+)/, `(${mod})$1`);
-                          blocks[0] = rest;
-                          break; 
-                      }
-
-                      if (block.includes('(+)') || block.includes('(-)')) {
-                          let actressMods = block.split(',').map(s => s.trim());
-                          actressMods.forEach(item => {
-                              const itemMatch = item.match(/^\(([+-])\)(.*)/);
-                              if (itemMatch) {
-                                  let itemMod = itemMatch[1];
-                                  let itemName = itemMatch[2].trim();
-                                  if (itemName !== '') {
-                                      const escapedName = itemName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                                      const regex = new RegExp(`(?<=^|,)\\s*${escapedName}\\s*(?=,|$|-)`, 'i');
-                                      localData1 = localData1.replace(regex, `(${itemMod})${itemName}`);
-                                  }
-                              }
-                          });
-                          blocks.shift();
-                          continue; 
-                      }
-                      break;
+                  let actressesBlock = null;
+                  let data2 = '';
+                  let dataClr = '';
+                  
+                  // Règle 3 : Premier bloc
+                  if (parts.length > 0 && parts[0].startsWith('(')) {
+                      actressesBlock = parts.shift();
                   }
                   
-                  let data2Raw = (blocks[0] || '').replace(/^-\s*/, '').trim();
-                  let dataClr = blocks[1] || '';
-                  let dataWeight = blocks[2] || '';
+                  // Règle 5 : Blocs suivants (Data-2 puis Data-Clr)
+                  if (parts.length > 0) data2 = parts.shift();
+                  if (parts.length > 0) dataClr = parts.shift();
                   
-                  let attrs = `data-1="${localData1}" data-2="${data2Raw}"`;
+                  // --- TRAITEMENT DES ACTRICES (LOGIQUE EXISTANTE) ---
+                  if (actressesBlock) {
+                      let blocks = [actressesBlock];
+                      while (blocks.length > 0) {
+                          let block = blocks[0].trim();
+
+                          if (block === '(+)' || block === '(-)') {
+                              let mod = block[1];
+                              localData1 = localData1.replace(/^\s*([^,-]+)/, `(${mod})$1`);
+                              blocks.shift();
+                              continue;
+                          }
+
+                          let matchNum = block.match(/^\(([+-])\)(\d.*)/);
+                          if (matchNum) {
+                              let mod = matchNum[1];
+                              let rest = matchNum[2].trim();
+                              localData1 = localData1.replace(/^\s*([^,-]+)/, `(${mod})$1`);
+                              blocks[0] = rest;
+                              break; 
+                          }
+
+                          if (block.includes('(+)') || block.includes('(-)')) {
+                              let actressMods = block.split(',').map(s => s.trim());
+                              actressMods.forEach(item => {
+                                  const itemMatch = item.match(/^\(([+-])\)(.*)/);
+                                  if (itemMatch) {
+                                      let itemMod = itemMatch[1];
+                                      let itemName = itemMatch[2].trim();
+                                      if (itemName !== '') {
+                                          const escapedName = itemName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                                          const regex = new RegExp(`(?<=^|,)\\s*${escapedName}\\s*(?=,|$|-)`, 'i');
+                                          localData1 = localData1.replace(regex, `(${itemMod})${itemName}`);
+                                      }
+                                  }
+                              });
+                              blocks.shift();
+                              continue; 
+                          }
+                          break;
+                      }
+                  }
+                  
+                  // --- GÉNÉRATION DE LA BALISE ---
+                  let attrs = `data-1="${localData1}"`;
+                  if (data2) attrs += ` data-2="${data2}"`;
                   if (dataClr) attrs += ` data-clr="${dataClr}"`;
-                  if (dataWeight) attrs += ` data-weight="${dataWeight}"`;
                   
-                  let srcAttr = (dataWeight.toLowerCase() === 'heavy') ? `data-src="${url}"` : `src="${url}"`;
+                  let srcAttr = isHeavy ? `data-src="${url}"` : `src="${url}"`;
+                  
                   htmlOutput += `<img ${attrs} ${srcAttr} data-fallback="">\n`;
               }
           } catch (err) {
@@ -284,4 +304,4 @@ document.addEventListener("DOMContentLoaded", async () => {
   loadGalleryFromTxt();
 });
 
-console.log("main > FILTERS SHORTCUT v2");
+console.log("main > Re-PARSING");
