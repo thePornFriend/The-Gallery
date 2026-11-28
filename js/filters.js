@@ -894,4 +894,4 @@ function initGhostFilter() {
     });
 }
 
-console.log("filters > Final version");
+console.log("");
