@@ -13,6 +13,8 @@ window.GALLERY_TXT_FILES = [
     // '010.txt', '011.txt', '012.txt', '013.txt', '099.txt', 
     // '100.txt', '105.txt', '110.txt', '120.txt'    
     'video.txt',
+// Babed
+    'Babes_2020_2023', 
 //Jules Jordan Video
     'JJV/Jules Jordan Video_2020_2025', 
 // Nubile Films & Nubiles Porn
