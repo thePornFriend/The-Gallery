@@ -92,4 +92,4 @@ window.MAIN_ACTRESSES = [
     // Ajoute ici tes actrices "principales"
 ];
 
-console.log("lists > data/NF & NP/NF_2020_2025");
+console.log("");
