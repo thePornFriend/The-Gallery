@@ -1,4 +1,37 @@
 // ==========================================
+// SOMMAIRE DE UTILS.JS
+// ==========================================
+// 1. UTILITAIRES DE PARSING ET DE TRI
+//    - sortImages : Trie les images par numéro de galerie.
+//    - looksLikeDate : Détecte si un bloc de texte est une date.
+//    - parseActressField : Extrait les noms d'actrices et gère les préfixes (+) et (-).
+//    - splitTopLevel : Découpe une chaîne par un séparateur en ignorant ce qui est entre parenthèses.
+//    - unescapeDash : Remplace les "&dash" par des tirets.
+//
+// 2. PARSING DES DONNÉES (DATA-1 & DATA-2)
+//    - parseData1 : Extrait actrices, studio, série, date, titre et sous-titre.
+//    - parseData2 : Extrait galerie, orientation et tags.
+//    - applyCombinedData : Applique les données parsées dans les attributs dataset de l'image.
+//      Gère aussi l'auto-tagging (AUTO_TAG_RULES) en ignorant les actrices (-) et (+).
+//
+// 3. COLLECTIONS & NORMALISATION
+//    - buildCollections : Regroupe les images en "scènes/collections" (basé sur actrices, studio, série, date, titre).
+//      Normalise les dates (ex: 01/03/2026 et 1/3/2026 deviennent identiques).
+//    - normalizeTags : Gère les abréviations (TAG_ABBREVIATIONS) et les combinaisons (ex: FFF -> Threesome : Lesbian).
+//    - autoPopulateDatasets : Orchestre le parsing, l'extraction depuis l'URL et la normalisation des tags.
+//    - extractDataFromURL : Fallback pour extraire les données depuis l'URL ImageKit si absentes.
+//    - applyLazyLoading : Ajoute loading="lazy" et configure les attributs alt.
+//
+// 4. UTILITAIRES DE COULEURS (HSL)
+//    - hexToHsl : Convertit le code hexadécimal en HSL.
+//    - parseClr : Extrait les couleurs et la luminance depuis data-clr.
+//    - getImageColors / getImageLuminance / hueSimilarity : Fonctions pour le filtre de couleur.
+// ==========================================
+
+
+
+
+// ==========================================
 // UTILITAIRES DE PARSING ET DE TRI
 // ==========================================
 
