@@ -52,12 +52,19 @@ window.TAG_ABBREVIATIONS = {
     "3f": "Threesome : Lesbian",
     "3xf": "Threesome : Lesbian",
     "mfm": "Threesome : MFM",
+    "ffm": "Threesome : FFM",
     "ffff": "Foursome : Lesbian",
     "4f": "Foursome : Lesbian",
     "4xf": "Foursome : Lesbian",
     "mffm": "Foursome : MFFM",
     "fffm": "Foursome : FFFM",
-    "+" : "Group Sex"
+    "+" : "Group Sex",
+    "gang bang": "Gang Bang"
+    "gangbang": "Gang Bang"
+    "gb": "Gang Bang",
+    "rvgb": "Gang Bang : Reverse",
+    "gbr": "Gang Bang : Reverse",
+    "++" : "Orgy"
 };
 
 // 4. Liste des actrices à afficher dans "See main"
