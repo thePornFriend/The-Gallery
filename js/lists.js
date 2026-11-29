@@ -68,7 +68,7 @@ window.MAIN_ACTRESSES = [
     "Bella Rolland",
     "Brandi Love","Brdigette B","Britney Amber",
     "Cadence Lux",
-    "Connie Carter","Cory Chase",
+    "Coco Lovecock","Connie Carter","Cory Chase",
     "Dani Daniels",
     "Eliza Ibarra","Ellie Nova",
     "Emma Hix","Eve Sweet",
@@ -77,7 +77,7 @@ window.MAIN_ACTRESSES = [
     "India Summer",
     "Jesse Pony","Jewelz Blu","Jia Lissa",
     "Josephine Jackson","Julie Cash",
-    "Kaisa Nord","Kelsi Monroe","Kendra Sunderland","Kenzie Reeves","Kianna Dior","Kira Noir",
+    "Kaisa Nord","Kelsi Monroe","Kendra Sunderland","Kenzie Reeves","Kenzie Taylor","Kianna Dior","Kira Noir",
     "La sirena 69","Lacy Lennon","Lana Rhoades","lauren phillips","Leah Gotti","Lily Love ","Liya Silver",
     "Lucy Mochi","Lulu Chu","Luna Star",
     "Megan Rain","Mia Melano",
@@ -95,4 +95,4 @@ window.MAIN_ACTRESSES = [
     // Ajoute ici tes actrices "principales"
 ];
 
-console.log("");
+console.log("Lists > Updated");
