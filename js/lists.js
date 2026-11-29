@@ -31,6 +31,7 @@ window.GALLERY_TXT_FILES = [
 window.AUTO_TAG_RULES = {
     "Asian": [
         "Kianna Dior",
+        "Lulu Chu",
         "Marica Haze",
         "Rae Lil Black"
     ],
@@ -64,7 +65,7 @@ window.TAG_ABBREVIATIONS = {
     "gb": "Gang Bang",
     "rvgb": "Gang Bang : Reverse",
     "gbr": "Gang Bang : Reverse",
-    "++" : "Orgy"
+    "++" : "Orgy",
 };
 
 // 4. Liste des actrices à afficher dans "See main"
@@ -99,7 +100,6 @@ window.MAIN_ACTRESSES = [
     "Tiffany Tatum",
     "Tommy King","Tori Black",
     "Valentina Nappi","Vanna Bardot","Vicky Chase","Vina Sky","Violet Myers","Violet Starr"
-    // Ajoute ici tes actrices "principales"
 ];
 
 console.log("Lists > Updated");
