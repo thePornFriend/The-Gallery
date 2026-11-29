@@ -13,16 +13,17 @@ window.GALLERY_TXT_FILES = [
     // '010.txt', '011.txt', '012.txt', '013.txt', '099.txt', 
     // '100.txt', '105.txt', '110.txt', '120.txt'    
     'video.txt',
-// Babed
-    'Babes_2020_2023.txt', 
-//Jules Jordan Video
-    'JJV/Jules Jordan Video_2020_2025', 
-// Nubile Films & Nubiles Porn
-    'NF & NP/NF_2020_2025.txt',
-// VMG/BLACKED
-    'VMG/Blacked_2025_2026.txt', 'VMG/Blacked_2014_2015_2016.txt',
-// VMG/TUSHY
-    'VMG/Tushy_2017_2018.txt', 
+    // Babes
+        'Babes_2020_2023.txt', 
+    //Jules Jordan Video
+        'JJV/Jules Jordan Video_2020_2025.txt',
+    'Oops Family.txt',
+    // Nubile Films & Nubiles Porn
+        'NF & NP/NF_2020_2025.txt',
+    // VMG/BLACKED
+        'VMG/Blacked_2025_2026.txt', 'VMG/Blacked_2014_2015_2016.txt',
+    // VMG/TUSHY
+        'VMG/Tushy_2017_2018.txt', 
 ];
 
 // 2. Règles d'auto-tagging
