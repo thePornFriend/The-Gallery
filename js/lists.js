@@ -45,7 +45,7 @@ window.AUTO_TAG_RULES = {
 // 3. Abréviations de tags
 // Clé = ce que tu tapes dans le .txt / Valeur = ce qui s'affiche
 window.TAG_ABBREVIATIONS = {
-    "ahe" : "アヘ顔"
+    "ahe" : "アヘ顔",
     "bsp": "Beaches & Swimming Pools",
     "surprised": "Surprised Expression",
     "fff": "Threesome : Lesbian",
