@@ -60,8 +60,8 @@ window.TAG_ABBREVIATIONS = {
     "mffm": "Foursome : MFFM",
     "fffm": "Foursome : FFFM",
     "+" : "Group Sex",
-    "gang bang": "Gang Bang"
-    "gangbang": "Gang Bang"
+    "gang bang": "Gang Bang",
+    "gangbang": "Gang Bang",
     "gb": "Gang Bang",
     "rvgb": "Gang Bang : Reverse",
     "gbr": "Gang Bang : Reverse",
