@@ -55,7 +55,8 @@ window.TAG_ABBREVIATIONS = {
     "4f": "Foursome : Lesbian",
     "4xf": "Foursome : Lesbian",
     "mffm": "Foursome : MFFM",
-    "fffm": "Foursome : FFFM"
+    "fffm": "Foursome : FFFM",
+    "+" : "Group Sex"
 };
 
 // 4. Liste des actrices à afficher dans "See main"
