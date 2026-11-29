@@ -46,15 +46,11 @@ window.AUTO_TAG_RULES = {
 // Clé = ce que tu tapes dans le .txt / Valeur = ce qui s'affiche
 window.TAG_ABBREVIATIONS = {
     "bsp": "Beaches & Swimming Pools",
-    "beach": "Beaches & Swimming Pools",
-    "swim": "Beaches & Swimming Pools",
-    "pool": "Beaches & Swimming Pools",
-    "bbw": "BBW / Curvy",
+    "surpised": "Surpried Expression",
     
     // --- Combinaisons spécifiques ---
     "fff": "Threesome : Lesbian",
     "mfm": "Threesome : MFM",
-    
     "ffff": "Foursome : Lesbian",
     "mffm": "Foursome : MFFM",
     "fffm": "Foursome : FFFM"
