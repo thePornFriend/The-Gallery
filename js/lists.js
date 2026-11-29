@@ -64,7 +64,7 @@ window.MAIN_ACTRESSES = [
     "Bella Rolland",
     "Brandi Love","Brdigette B","Britney Amber",
     "Cadence Lux",
-    "Coco Lovecock","Connie Carter","Cory Chase",
+    "Coco Lovelock","Connie Carter","Cory Chase",
     "Dani Daniels",
     "Eliza Ibarra","Ellie Nova",
     "Emma Hix","Eve Sweet",
