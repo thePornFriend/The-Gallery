@@ -39,7 +39,10 @@ window.AUTO_TAG_RULES = {
         "Ana Foxxx",
         "Kira Noir",
         "Scarlit Scandal"
-    ]
+    ],
+    "Coloured Hair" : [
+        "Jewelz Blu"
+    ],
 };
 
 
