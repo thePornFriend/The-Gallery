@@ -95,7 +95,7 @@ window.MAIN_ACTRESSES = [
     "India Summer",
     "Jesse Pony","Jewelz Blu","Jia Lissa",
     "Josephine Jackson","Julie Cash",
-    "Kaisa Nord","Kelsi Monroe","Kendra Sunderland","Kenzie Reeves","Kenzie Taylor","Kianna Dior","Kira Noir",
+    "Kaisa Nord","Karla Kush", "Kelsi Monroe","Kendra Sunderland","Kenzie Reeves","Kenzie Taylor","Kianna Dior","Kira Noir",
     "La sirena 69","Lacy Lennon","Lana Rhoades","lauren phillips","Leah Gotti","Lily Love ","Liya Silver",
     "Lucy Mochi","Lulu Chu","Luna Star",
     "Megan Rain","Mia Melano",
