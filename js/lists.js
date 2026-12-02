@@ -42,6 +42,7 @@ window.AUTO_TAG_RULES = {
     "Ebony": [
         "Ana Foxxx",
         "Kira Noir",
+        "Olivia Jayy",
         "Scarlit Scandal"
     ],
     "Coloured Hair" : [
