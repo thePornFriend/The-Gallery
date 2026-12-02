@@ -18,7 +18,7 @@ window.GALLERY_TXT_FILES = [
     //Jules Jordan Video
         'JJV/Jules Jordan Video_2020_2025.txt',
     // Joymii 
-        "JoyMii/joymii_2010_2013.txt"
+        'JoyMii/joymii_2010_2013.txt',
     'Oops Family.txt',
     // Nubile Films & Nubiles Porn
         'NF & NP/NF_2020_2025.txt',
