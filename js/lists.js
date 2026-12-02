@@ -102,7 +102,7 @@ window.MAIN_ACTRESSES = [
     "Molly Little",
     "Nancy Ace",
     "Octavia Red","Olive Glass",
-    "Paige Owens",
+    "Paige Owens", "Penny Barber", "Phoenix Marie", 
     "Rae Lil Black","Riley Reid",
     "Romi Rain",
     "Sara Luuv","Sara Luuv",
