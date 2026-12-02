@@ -5,8 +5,11 @@ console.log(
 
 console.log(
   `Things to Repair : \n\n` +
-  ` - image selection is sometimes wrong ` +
-  ` - Filter's mode` +
-  `%c🔍 If you want to search for a text (Actress, Studio, Title) in the whole project, type:\n` +
+  ` - image selection is sometimes wrong\n ` +
+  ` - Filter's mode\n\n` +
+  `Brainstorming : \n\n` +
+  `Wrong data : \n\n` +
+  `https://static-eu-cdn.eporner.com/gallery/9y/90/6kAbnnU909y/45814920-45814920.jpg \n` +
+  
   `%c  searchProject("your text")\n`
 );
