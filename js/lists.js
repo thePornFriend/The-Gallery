@@ -28,6 +28,8 @@ window.GALLERY_TXT_FILES = [
         'VMG/Slayed_2026_2025.txt',
     // VMG/TUSHY
         'VMG/Tushy_2017_2018.txt', 
+    // VMG/Vixen
+        'VMG/Vixen_2017_2018.txt',
 ];
 
 // 2. Règles d'auto-tagging
