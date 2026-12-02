@@ -1,5 +1,5 @@
 console.log(
-  `!!!! NOTES !!!`,
+  `%c !!!! NOTES !!!`,
   "background: #ffc0cb; color: Black; font-size: 14px; padding: 6px; border-radius: 4px;"
 );
 
@@ -10,6 +10,4 @@ console.log(
   `Brainstorming : \n\n` +
   `Wrong data : \n\n` +
   `https://static-eu-cdn.eporner.com/gallery/9y/90/6kAbnnU909y/45814920-45814920.jpg \n` +
-  
-  `%c  searchProject("your text")\n`
 );
