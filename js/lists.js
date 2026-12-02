@@ -24,6 +24,8 @@ window.GALLERY_TXT_FILES = [
         'NF & NP/NF_2020_2025.txt',
     // VMG/BLACKED
         'VMG/Blacked_2025_2026.txt', 'VMG/Blacked_2019_2020.txt', 'VMG/Blacked_2017_2018.txt' , 'VMG/Blacked_2014_2015_2016.txt',
+    // VMG/Slayed
+        'VMG/Slayed_2026_2025.txt',
     // VMG/TUSHY
         'VMG/Tushy_2017_2018.txt', 
 ];
