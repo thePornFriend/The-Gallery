@@ -11,5 +11,5 @@ console.log(
   ` - [...] ; http... , http..., http... = src + fallback 1 + fallback 2  \n` +
   `Brainstorming : \n\n` +
   `Wrong data : \n\n` +
-  `https://static-eu-cdn.eporner.com/gallery/9y/90/6kAbnnU909y/45814920-45814920.jpg \n` +
+  `https://static-eu-cdn.eporner.com/gallery/9y/90/6kAbnnU909y/45814920-45814920.jpg \n`
 );
