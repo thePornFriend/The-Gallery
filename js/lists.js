@@ -69,6 +69,7 @@ window.TAG_ABBREVIATIONS = {
     "4xf": "Foursome : Lesbian",
     "mffm": "Foursome : MFFM",
     "fffm": "Foursome : FFFM",
+    "4gb" : "Foursome : Gang Bang", 
     "+" : "Group Sex",
     "gang bang": "Gang Bang",
     "gangbang": "Gang Bang",
