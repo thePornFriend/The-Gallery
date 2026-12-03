@@ -23,7 +23,7 @@ window.GALLERY_TXT_FILES = [
     // Nubile Films & Nubiles Porn
         'NF & NP/NF_2020_2025.txt',
     // VMG/BLACKED
-        'VMG/Blacked_2025_2026.txt', 'VMG/Blacked_2021_2022.txt', 'VMG/Blacked_2019_2020.txt', 'VMG/Blacked_2017_2018.txt' , 'VMG/Blacked_2014_2015_2016.txt',
+        'VMG/Blacked_2025_2026.txt', 'VMG/Blacked_2023_2024.txt', 'VMG/Blacked_2021_2022.txt', 'VMG/Blacked_2019_2020.txt', 'VMG/Blacked_2017_2018.txt' , 'VMG/Blacked_2014_2015_2016.txt',
     // VMG/Slayed
         'VMG/Slayed_2025_2026.txt',
     // VMG/TUSHY
