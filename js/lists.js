@@ -100,7 +100,7 @@ window.MAIN_ACTRESSES = [
     "La sirena 69","Lacy Lennon","Lana Rhoades","lauren phillips","Leah Gotti","Lily Love ","Liya Silver",
     "Lucy Mochi","Lulu Chu","Luna Star",
     "Megan Rain","Mia Melano",
-    "Molly Little",
+    "Molly Little", "Mona Wales",
     "Nancy Ace",
     "Octavia Red","Olive Glass",
     "Paige Owens", "Penny Barber", "Phoenix Marie", 
