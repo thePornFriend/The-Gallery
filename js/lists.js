@@ -77,6 +77,7 @@ window.TAG_ABBREVIATIONS = {
     "rvgb": "Gang Bang : Reverse",
     "gbr": "Gang Bang : Reverse",
     "++" : "Orgy",
+    "rgb" : "RGB LED/Neon",
 };
 
 // 4. Liste des actrices à afficher dans "See main"
