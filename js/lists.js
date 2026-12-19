@@ -6,30 +6,30 @@
 window.GALLERY_TXT_FILES = [
 // 0-120
     
-    '0.txt', 
+    // '0.txt', 
     // '001.txt', '002.txt', '003.txt', '004.txt', 
     // '005.txt', '006.txt', 
     // '007.txt', '008.txt', '009.txt', 
     // '010.txt', '011.txt', '012.txt', '013.txt', '099.txt', 
     // '100.txt', '105.txt', '110.txt', '120.txt'    
-    'video.txt',
+    // 'video.txt',
     // Babes
-        'Babes_2020_2023.txt', 
+        // 'Babes_2020_2023.txt', 
     //Jules Jordan Video
-        'JJV/Jules Jordan Video_2020_2025.txt',
+        // 'JJV/Jules Jordan Video_2020_2025.txt',
     // Joymii 
-        'JoyMii/joymii_2010_2013.txt',
-    'Oops Family.txt',
+        // 'JoyMii/joymii_2010_2013.txt',
+    // 'Oops Family.txt',
     // Nubile Films & Nubiles Porn
-        'NF & NP/NF_2020_2025.txt',
+        // 'NF & NP/NF_2020_2025.txt',
     // VMG/BLACKED
-        'VMG/Blacked_2025_2026.txt', 'VMG/Blacked_2023_2024.txt', 'VMG/Blacked_2021_2022.txt', 'VMG/Blacked_2019_2020.txt', 'VMG/Blacked_2017_2018.txt' , 'VMG/Blacked_2014_2015_2016.txt',
+        // 'VMG/Blacked_2025_2026.txt', 'VMG/Blacked_2023_2024.txt', 'VMG/Blacked_2021_2022.txt', 'VMG/Blacked_2019_2020.txt', 'VMG/Blacked_2017_2018.txt' , 'VMG/Blacked_2014_2015_2016.txt',
     // VMG/Slayed
-        'VMG/Slayed_2025_2026.txt',
+        // 'VMG/Slayed_2025_2026.txt',
     // VMG/TUSHY
         'VMG/Tushy_2017_2018.txt', 
     // VMG/Vixen
-        'VMG/Vixen_2017_2018.txt',
+        // 'VMG/Vixen_2017_2018.txt',
 ];
 
 // 2. Règles d'auto-tagging
@@ -114,4 +114,4 @@ window.MAIN_ACTRESSES = [
     "Valentina Nappi","Vanna Bardot","Vicky Chase","Vina Sky","Violet Myers","Violet Starr"
 ];
 
-console.log("Lists > Updated");
+console.log("Lists >  Tushy");
