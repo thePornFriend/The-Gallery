@@ -7,6 +7,7 @@ window.GALLERY_TXT_FILES = [
 // 0-120
     
     // '0.txt', 
+    'Magazinestxt',
     // '001.txt', '002.txt', '003.txt', '004.txt', 
     // '005.txt', '006.txt', 
     // '007.txt', '008.txt', '009.txt', 
@@ -27,7 +28,7 @@ window.GALLERY_TXT_FILES = [
     // VMG/Slayed
         // 'VMG/Slayed_2025_2026.txt',
     // VMG/TUSHY
-        'VMG/Tushy_2017_2018.txt', 
+        // 'VMG/Tushy_2017_2018.txt', 
     // VMG/Vixen
         // 'VMG/Vixen_2017_2018.txt',
 ];
@@ -114,4 +115,4 @@ window.MAIN_ACTRESSES = [
     "Valentina Nappi","Vanna Bardot","Vicky Chase","Vina Sky","Violet Myers","Violet Starr"
 ];
 
-console.log("Lists >  Tushy");
+console.log("Lists >  Magazines");
