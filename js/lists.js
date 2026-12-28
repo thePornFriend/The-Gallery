@@ -7,7 +7,7 @@ window.GALLERY_TXT_FILES = [
 // 0-120
     
     // '0.txt', 
-    'Magazinestxt',
+    'Magazines.txt',
     // '001.txt', '002.txt', '003.txt', '004.txt', 
     // '005.txt', '006.txt', 
     // '007.txt', '008.txt', '009.txt', 
