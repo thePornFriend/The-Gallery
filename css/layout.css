@@ -39,7 +39,7 @@
   align-items: center;
   overflow: hidden;
   cursor: grab;
-  touch-action: manipulation; 
+  touch-action: manipulation;
 }
 
 .img-container img {
@@ -50,17 +50,41 @@
   border-radius: 3px;
 }
 
-.img-container[data-orientation="landscape"] {
-  width: calc(99.5vw / 3.2);
-  height: calc((99.5vw / 3.2) * 2 / 3);
+/* ==========================================
+   DIMENSIONS DES IMAGES
+   Base = grand côté de defaultShape = 99.5vw / 3.2
+   defaultShape  : grand côté = base,      petit côté = base × 2/3
+   specialShape_1: grand côté = base × 5/6, petit côté = base × 2/3
+   ========================================== */
+
+:root {
+  --base: calc(99.5vw / 3.2);       /* grand côté de defaultShape */
+  --small: calc(var(--base) * 2 / 3); /* petit côté commun aux deux formes */
 }
 
-.img-container[data-orientation="portrait"] {
-  width: calc((99.5vw / 3.2) * 2 / 3);
-  height: calc(99.5vw / 3.2);
+/* --- defaultShape --- */
+.img-container[data-shape="defaultShape"][data-orientation="landscape"] {
+  width: var(--base);
+  height: var(--small);
 }
 
-/* Barre de zoom */
+.img-container[data-shape="defaultShape"][data-orientation="portrait"] {
+  width: var(--small);
+  height: var(--base);
+}
+
+/* --- specialShape_1 --- */
+.img-container[data-shape="specialShape_1"][data-orientation="landscape"] {
+  width: calc(var(--base) * 5 / 6);
+  height: var(--small);
+}
+
+.img-container[data-shape="specialShape_1"][data-orientation="portrait"] {
+  width: var(--small);
+  height: calc(var(--base) * 5 / 6);
+}
+
+/* --- Barre de zoom --- */
 .zoom-bar {
   position: absolute;
   bottom: 30px;
