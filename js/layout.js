@@ -23,6 +23,8 @@
 // 3. CONSTRUCTION DU DOM
 //    - buildGalleryLayout : transforme les colonnes en lignes/colonnes DOM.
 //      Chaque conteneur d'image reçoit data-orientation et data-shape.
+//    - shuffleLines : mélange l'ordre des lignes d'une colonne avec une règle
+//      de non-répétition (80 % de chance de changer de type à chaque ligne).
 // ==========================================
 
 function computeColumns(images) {
@@ -134,6 +136,31 @@ function hasVisibleIncompleteColumns(images) {
   return false;
 }
 
+// Mélange l'ordre des lignes avec une règle de non-répétition.
+// avoidProb = probabilité de choisir un type différent du précédent.
+function shuffleLines(lines, avoidProb = 0.8) {
+  const remaining = [...lines];
+  const result = [];
+  let lastType = null;
+
+  while (remaining.length > 0) {
+    const different = remaining.filter(l => l.type !== lastType);
+    const same = remaining.filter(l => l.type === lastType);
+
+    let pool;
+    if (different.length === 0) pool = same;
+    else if (same.length === 0) pool = different;
+    else pool = Math.random() < avoidProb ? different : same;
+
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    result.push(pick);
+    remaining.splice(remaining.indexOf(pick), 1);
+    lastType = pick.type;
+  }
+
+  return result;
+}
+
 function groupImagesByPrefix(mediaItems) {
   const gallery = document.getElementById("gallery");
 
@@ -218,16 +245,22 @@ function buildGalleryLayout(images, container = document.getElementById("gallery
       column.dataset.columntype = col.type;
       const sp = col.imgs.filter(i => i.dataset.shape === "specialShape_1" && i.dataset.orientation === "portrait");
       const dl = col.imgs.filter(i => i.dataset.shape !== "specialShape_1" && i.dataset.orientation === "landscape");
-      for (let i = 0; i < sp.length; i += 3) {
-        const lineDiv = createDiv("line portrait-line");
-        sp.slice(i, i + 3).forEach(img => lineDiv.appendChild(makeContainer(img)));
+
+      // 4 lignes de 3 P-special + 1 ligne de 2 L-default
+      const lines = [
+        { type: 'SP', imgs: sp.slice(0, 3) },
+        { type: 'SP', imgs: sp.slice(3, 6) },
+        { type: 'SP', imgs: sp.slice(6, 9) },
+        { type: 'SP', imgs: sp.slice(9, 12) },
+        { type: 'DL', imgs: dl.slice(0, 2) },
+      ];
+      const ordered = shuffleLines(lines, 0.8);
+
+      ordered.forEach(line => {
+        const lineDiv = createDiv("line " + (line.type === 'SP' ? 'portrait-line' : 'landscape-line'));
+        line.imgs.forEach(img => lineDiv.appendChild(makeContainer(img)));
         column.appendChild(lineDiv);
-      }
-      for (let i = 0; i < dl.length; i += 2) {
-        const lineDiv = createDiv("line landscape-line");
-        dl.slice(i, i + 2).forEach(img => lineDiv.appendChild(makeContainer(img)));
-        column.appendChild(lineDiv);
-      }
+      });
       galleryLine.appendChild(column);
     }
     else if (col.type === '12-mixed-special-B') {
@@ -236,21 +269,22 @@ function buildGalleryLayout(images, container = document.getElementById("gallery
       const sp = col.imgs.filter(i => i.dataset.shape === "specialShape_1" && i.dataset.orientation === "portrait");
       const dp = col.imgs.filter(i => i.dataset.shape !== "specialShape_1" && i.dataset.orientation === "portrait");
       const dl = col.imgs.filter(i => i.dataset.shape !== "specialShape_1" && i.dataset.orientation === "landscape");
-      for (let i = 0; i < 6; i += 3) {
-        const lineDiv = createDiv("line portrait-line");
-        sp.slice(i, i + 3).forEach(img => lineDiv.appendChild(makeContainer(img)));
+
+      // 2 lignes de 3 P-special + 1 ligne de 3 P-default + 2 lignes de 2 L-default
+      const lines = [
+        { type: 'SP', imgs: sp.slice(0, 3) },
+        { type: 'SP', imgs: sp.slice(3, 6) },
+        { type: 'DP', imgs: dp.slice(0, 3) },
+        { type: 'DL', imgs: dl.slice(0, 2) },
+        { type: 'DL', imgs: dl.slice(2, 4) },
+      ];
+      const ordered = shuffleLines(lines, 0.8);
+
+      ordered.forEach(line => {
+        const lineDiv = createDiv("line " + (line.type === 'DL' ? 'landscape-line' : 'portrait-line'));
+        line.imgs.forEach(img => lineDiv.appendChild(makeContainer(img)));
         column.appendChild(lineDiv);
-      }
-      if (dp.length >= 3) {
-        const lineDiv = createDiv("line portrait-line");
-        dp.slice(0, 3).forEach(img => lineDiv.appendChild(makeContainer(img)));
-        column.appendChild(lineDiv);
-      }
-      for (let i = 0; i < 4; i += 2) {
-        const lineDiv = createDiv("line landscape-line");
-        dl.slice(i, i + 2).forEach(img => lineDiv.appendChild(makeContainer(img)));
-        column.appendChild(lineDiv);
-      }
+      });
       galleryLine.appendChild(column);
     }
     else if (col.type === '6L-special') {
@@ -263,20 +297,24 @@ function buildGalleryLayout(images, container = document.getElementById("gallery
       const column = createDiv("column");
       column.dataset.columntype = col.type;
       let unprocessed = [...col.imgs];
-      while (unprocessed.length) {
-        const first = unprocessed[0];
-        const type = first.dataset.orientation;
-        const maxCount = type === "portrait" ? 3 : 2;
-        const lineImgs = [];
-        let count = 0;
-        for (let img of unprocessed) {
-          if (img.dataset.orientation === type && count < maxCount) { lineImgs.push(img); count++; }
-        }
-        unprocessed = unprocessed.filter(img => !lineImgs.includes(img));
-        const lineDiv = createDiv(`line ${type}-line`);
-        lineImgs.forEach(img => lineDiv.appendChild(makeContainer(img)));
+
+      // 2 lignes de 3 P-default + 2 lignes de 2 L-default
+      const dp = col.imgs.filter(i => i.dataset.orientation === "portrait");
+      const dl = col.imgs.filter(i => i.dataset.orientation === "landscape");
+      const lines = [
+        { type: 'DP', imgs: dp.slice(0, 3) },
+        { type: 'DP', imgs: dp.slice(3, 6) },
+        { type: 'DL', imgs: dl.slice(0, 2) },
+        { type: 'DL', imgs: dl.slice(2, 4) },
+        { type: 'DL', imgs: dl.slice(4, 6) },
+      ];
+      const ordered = shuffleLines(lines, 0.8);
+
+      ordered.forEach(line => {
+        const lineDiv = createDiv("line " + (line.type === 'DL' ? 'landscape-line' : 'portrait-line'));
+        line.imgs.forEach(img => lineDiv.appendChild(makeContainer(img)));
         column.appendChild(lineDiv);
-      }
+      });
       galleryLine.appendChild(column);
     }
     else if (col.type === 'leftover-mixed') {
@@ -316,4 +354,4 @@ function buildGalleryLayout(images, container = document.getElementById("gallery
   container.appendChild(galleryLine);
 }
 
-console.log("New Shape defined !");
+console.log("Variation des colonne mix");
