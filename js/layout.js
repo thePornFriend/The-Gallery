@@ -316,4 +316,4 @@ function buildGalleryLayout(images, container = document.getElementById("gallery
   container.appendChild(galleryLine);
 }
 
-console.log("");
+console.log("New Shape defined !");
