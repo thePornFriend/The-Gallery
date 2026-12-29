@@ -101,12 +101,12 @@ data-1="unknown-Marie Claire-Marie Claire's Vietnam Edition : 2026"
 
 
 data-1="unkown-Condé Nast-Condé Nast's Traveller Selection"
-- Dua Lipa ;; 00_999-p1722-mag ;;  https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/958154094_18658731583027755_8992133150661889733_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjcyODQ1MjE0MjkwMTI1Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQzOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXRoU043Z0cifQ%3D%3D&_nc_ohc=dh9c__kdlacQ7kNvwFTOtLj&_nc_oc=AdruynHBhn7p3gmUvN_UPIE5lOtx9gxxcCKxRX0yhun1xudyVIcfQlYlryF0fQGTgWdFU4tCrbK_fSM8i1YN4j-4&_nc_zt=23&_nc_ht=scontent-cdg4-2.cdninstagram.com&_nc_gid=4XGJaIyj0LFLZ2aqq3ABzg&_nc_ss=7c7a8&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQZwDgH7QT9tLP9I7T8elLy8QuUdJjQQnhyqXmMJUjopCw&oe=6B37E9C7
-// Condé Nast's Traveller jan/feb 2027
-- Dua Lipa ;; 100_999-l23-mag, fash ;; https://i.redd.it/0ghgnrgzfq7i1.jpeg
-- Dua Lipa ;; 100_999-p23-mag, fash ;; https://i.redd.it/rc9octlufq7i1.jpeg
-- Dua Lipa ;; 00_999-p2735-mag ;; https://i.redd.it/b0jn5tlufq7i1.jpeg
-
+- 00_999-p1722-mag ;;  https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/958154094_18658731583027755_8992133150661889733_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjcyODQ1MjE0MjkwMTI1Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQzOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXRoU043Z0cifQ%3D%3D&_nc_ohc=dh9c__kdlacQ7kNvwFTOtLj&_nc_oc=AdruynHBhn7p3gmUvN_UPIE5lOtx9gxxcCKxRX0yhun1xudyVIcfQlYlryF0fQGTgWdFU4tCrbK_fSM8i1YN4j-4&_nc_zt=23&_nc_ht=scontent-cdg4-2.cdninstagram.com&_nc_gid=4XGJaIyj0LFLZ2aqq3ABzg&_nc_ss=7c7a8&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQZwDgH7QT9tLP9I7T8elLy8QuUdJjQQnhyqXmMJUjopCw&oe=6B37E9C7
+// - Dua Lipa ;; Condé Nast's Traveller jan/feb 2027
+- 100_999-l23-mag, fash ;; https://i.redd.it/0ghgnrgzfq7i1.jpeg*
+- 100_999-p23-mag, fash ;; https://i.redd.it/rc9octlufq7i1.jpeg
+- 00_999-p2735-mag ;; https://i.redd.it/b0jn5tlufq7i1.jpeg
+// - Dua Lipa ;; 
 
 
 // 4:5
