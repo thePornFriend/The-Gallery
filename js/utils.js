@@ -8,21 +8,25 @@
 //    - splitTopLevel : Découpe une chaîne par un séparateur en ignorant ce qui est entre parenthèses.
 //    - unescapeDash : Remplace les "&dash" par des tirets.
 //
-// 2. PARSING DES DONNÉES (DATA-1 & DATA-2)
+// 2. FORMES D'IMAGE (normalisation des codes chiffrés)
+//    - SHAPE_CODES : liste "codes=nom" (une ligne par forme).
+//    - SHAPE_LOOKUP : table inversée code → nom.
+//    - resolveOrientationShape : décompose un code (p45, l23, p...) en { orientation, shape }.
+//
+// 3. PARSING DES DONNÉES (DATA-1 & DATA-2)
 //    - parseData1 : Extrait actrices, studio, série, date, titre et sous-titre.
-//    - parseData2 : Extrait galerie, orientation et tags.
+//    - parseData2 : Extrait galerie, orientation, forme et tags.
 //    - applyCombinedData : Applique les données parsées dans les attributs dataset de l'image.
 //      Gère aussi l'auto-tagging (AUTO_TAG_RULES) en ignorant les actrices (-) et (+).
 //
-// 3. COLLECTIONS & NORMALISATION
-//    - buildCollections : Regroupe les images en "scènes/collections" (basé sur actrices, studio, série, date, titre).
-//      Normalise les dates (ex: 01/03/2026 et 1/3/2026 deviennent identiques).
-//    - normalizeTags : Gère les abréviations (TAG_ABBREVIATIONS) et les combinaisons (ex: FFF -> Threesome : Lesbian).
+// 4. COLLECTIONS & NORMALISATION
+//    - buildCollections : Regroupe les images en "scènes/collections".
+//    - normalizeTags : Gère les abréviations (TAG_ABBREVIATIONS) et les combinaisons.
 //    - autoPopulateDatasets : Orchestre le parsing, l'extraction depuis l'URL et la normalisation des tags.
 //    - extractDataFromURL : Fallback pour extraire les données depuis l'URL ImageKit si absentes.
 //    - applyLazyLoading : Ajoute loading="lazy" et configure les attributs alt.
 //
-// 4. UTILITAIRES DE COULEURS (HSL)
+// 5. UTILITAIRES DE COULEURS (HSL)
 //    - hexToHsl : Convertit le code hexadécimal en HSL.
 //    - parseClr : Extrait les couleurs et la luminance depuis data-clr.
 //    - getImageColors / getImageLuminance / hueSimilarity : Fonctions pour le filtre de couleur.
@@ -32,7 +36,7 @@
 
 
 // ==========================================
-// UTILITAIRES DE PARSING ET DE TRI
+// 1. UTILITAIRES DE PARSING ET DE TRI
 // ==========================================
 
 function sortImages(images) {
@@ -159,26 +163,89 @@ function parseData1(raw) {
   return data;
 }
 
+// ==========================================
+// 2. FORMES D'IMAGE (normalisation des codes chiffrés)
+// ==========================================
+// Une ligne par forme : codes équivalents séparés par des virgules.
+// L'orientation (p/l/s/o) est gérée séparément, pas ici.
+const SHAPE_CODES = {
+  '23,32': 'defaultShape',
+  '45,54': 'specialShape_1',
+};
+
+// Table inversée construite une fois : { '23': 'defaultShape', '32': 'defaultShape', ... }
+const SHAPE_LOOKUP = (() => {
+  const map = {};
+  for (const [codes, shape] of Object.entries(SHAPE_CODES)) {
+    codes.split(',').forEach(c => { map[c.trim()] = shape; });
+  }
+  return map;
+})();
+
+// Résout un code d'orientation+forme (ex: "p45", "l23", "p", "o", "p2735")
+// en { orientation, shape }.
+// - p/l + chiffres connus → orientation + forme
+// - p/l sans chiffres       → orientation + defaultShape
+// - p/l + chiffres inconnus → traité comme "o" (other + defaultShape)
+// - s                       → square + defaultShape
+// - o                       → other + defaultShape
+// Retourne null si la lettre n'est pas reconnue.
+function resolveOrientationShape(rawValue) {
+  if (!rawValue) return null;
+  const m = String(rawValue).trim().toLowerCase().match(/^([plso])(\d*)$/);
+  if (!m) return null;
+
+  const letter = m[1];
+  const digits = m[2];
+
+  if (letter === 'o') {
+    return { orientation: 'other', shape: 'defaultShape' };
+  }
+  if (letter === 's') {
+    return { orientation: 'square', shape: 'defaultShape' };
+  }
+
+  const orientation = letter === 'p' ? 'portrait' : 'landscape';
+  const shape = SHAPE_LOOKUP[digits];
+
+  if (digits && !shape) {
+    // Code chiffré inconnu → traité comme "o"
+    return { orientation: 'other', shape: 'defaultShape' };
+  }
+
+  return { orientation, shape: shape || 'defaultShape' };
+}
+
 function parseData2(raw) {
   if (!raw) return null;
   const blocks = raw.split('-').map(b => b.trim()).filter(Boolean);
-  const data = { gallery: '', orientation: '', tag: '' };
+  const data = { gallery: '', orientation: '', shape: 'defaultShape', tag: '' };
 
   const galleryPrefix     = /^(gallery_|g_)/i;
   const orientationPrefix = /^(orientation_|o_)/i;
   const tagPrefix         = /^(tag_|#_)/i;
-  const orientationMap = { p: 'portrait', portrait: 'portrait', l: 'landscape', landscape: 'landscape', s: 'square', square: 'square' };
 
   let galleryFound = false, orientationFound = false;
   const remaining = [];
+
+  const applyOrientation = (v) => {
+    const resolved = resolveOrientationShape(v);
+    if (resolved) {
+      data.orientation = resolved.orientation;
+      data.shape = resolved.shape;
+    } else {
+      const fallbackMap = { portrait: 'portrait', landscape: 'landscape', square: 'square', other: 'other' };
+      data.orientation = fallbackMap[v] || v;
+      data.shape = 'defaultShape';
+    }
+  };
 
   blocks.forEach((block, i) => {
     if (galleryPrefix.test(block)) {
       data.gallery = block.replace(galleryPrefix, '').replace(/_/g, '-').trim();
       galleryFound = true;
     } else if (orientationPrefix.test(block)) {
-      const v = block.replace(orientationPrefix, '').trim().toLowerCase();
-      data.orientation = orientationMap[v] || v;
+      applyOrientation(block.replace(orientationPrefix, '').trim().toLowerCase());
       orientationFound = true;
     } else if (tagPrefix.test(block)) {
       data.tag = block.replace(tagPrefix, '').trim();
@@ -191,8 +258,7 @@ function parseData2(raw) {
     data.gallery = remaining.shift().block.replace(/_/g, '-');
   }
   if (!orientationFound && remaining.length && remaining[0].i === 1) {
-    const v = remaining.shift().block.trim().toLowerCase();
-    data.orientation = orientationMap[v] || v;
+    applyOrientation(remaining.shift().block.trim().toLowerCase());
   }
   if (remaining.length) {
     data.tag = remaining.map(r => r.block).join('-');
@@ -262,9 +328,13 @@ function applyCombinedData(img) {
     if (parsed2) {
       if (!img.dataset.gallery && parsed2.gallery) img.dataset.gallery = parsed2.gallery;
       if (!img.dataset.orientation && parsed2.orientation) img.dataset.orientation = parsed2.orientation;
+      if (!img.dataset.shape && parsed2.shape) img.dataset.shape = parsed2.shape;
       if (!img.dataset.tag && parsed2.tag) img.dataset.tag = parsed2.tag;
     }
   }
+
+  // Filet de sécurité : forme par défaut si absente
+  if (!img.dataset.shape) img.dataset.shape = 'defaultShape';
 }
 
 function buildCollections(images) {
@@ -357,7 +427,11 @@ function autoPopulateDatasets(images) {
     if (!img.dataset.gallery || !img.dataset.actress) {
       extractDataFromURL(img);
     }
-    
+
+    // Filet de sécurité global
+    if (!img.dataset.orientation) img.dataset.orientation = "landscape";
+    if (!img.dataset.shape) img.dataset.shape = "defaultShape";
+
     // ⬇⬇⬇ AJOUT ICI : On normalise le tag dès le chargement ⬇⬇⬇
     if (img.dataset.tag) {
         img.dataset.tag = normalizeTags(img.dataset.tag);
@@ -402,15 +476,24 @@ function extractDataFromURL(img) {
       if (key === "name" && !img.dataset.actress) img.dataset.actress = decodeURIComponent(value).trim();
       if (key === "studio" && !img.dataset.studio) img.dataset.studio = decodeURIComponent(value).trim();
       
-      if (!img.dataset.orientation) {
-        const match = file.match(/-(p|l|s|o)(\d+)?(?=\.|$)/i);
+      if (!img.dataset.orientation || !img.dataset.shape) {
+        const match = file.match(/-(p|l|s|o)(\d*)(?=\.|$)/i);
         if (match) {
-          const map = { p: "portrait", l: "landscape", s: "square", o: "other" };
-          img.dataset.orientation = map[match[1].toLowerCase()];
+          const code = (match[1] + (match[2] || "")).toLowerCase();
+          const resolved = resolveOrientationShape(code);
+          if (resolved) {
+            if (!img.dataset.orientation) img.dataset.orientation = resolved.orientation;
+            if (!img.dataset.shape) img.dataset.shape = resolved.shape;
+          } else {
+            const fallbackMap = { p: "portrait", l: "landscape", s: "square", o: "other" };
+            if (!img.dataset.orientation) img.dataset.orientation = fallbackMap[match[1].toLowerCase()] || "landscape";
+            if (!img.dataset.shape) img.dataset.shape = "defaultShape";
+          }
         }
       }
     });
     if (!img.dataset.orientation) img.dataset.orientation = "landscape";
+    if (!img.dataset.shape) img.dataset.shape = "defaultShape";
   } catch (e) {
     console.warn("Erreur parsing URL:", src);
   }
@@ -481,4 +564,4 @@ function hueSimilarity(h1, h2) {
   return 100 * (1 - d / 180);
 }
 
-console.log("");
+console.log("New Shape !");
