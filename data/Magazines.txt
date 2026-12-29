@@ -89,7 +89,8 @@ data-1="unknown-Marie Claire-Marie Claire's Vietnam Edition : 2026"
 // https://www.threads.com/@marieclairevn/post/DftFlrLn-n1
 - 00-p45-asian, mag, fash ;; https://scontent-cdg4-1.cdninstagram.com/v/t51.82787-15/838965822_17905392894571008_4329088213445935363_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAwMjM4MzQ2NzI4NzY1MDE4Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMjE2MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0hWZ0cifQ%3D%3D&_nc_ohc=w27faQABkLwQ7kNvwEYEP3N&_nc_oc=Adr9H3jwnrHkG3SToWMGRfIQoRfj8ikf6V-gKxWmjr3uBbWgct6FOou7USwOQ-htzSVzTSlgp94I_sS8AUBLArkZ&_nc_zt=23&_nc_ht=scontent-cdg4-1.cdninstagram.com&_nc_gid=WfU7YB3OArayPeq4kbgJ2w&_nc_ss=7b3a8&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQYdpSvXK-RB-IO__TPwD_EkpT24UOMrCBsk6h2KXtF-lA&oe=6B38AB77
 // https://www.threads.com/@marieclairevn/post/DeLUo7Wk5-H
-- 00-p45-asian, mag, fash ;; 
+- 00-p45-asian, mag, fash ;; https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/834317526_17905066860571008_7263989072035503914_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAwMDkxMDY2MTEyNzQ2NjE5OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMjE2MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0hWZ0cifQ%3D%3D&_nc_ohc=SWeTuz3hn6wQ7kNvwF3y9xb&_nc_oc=Adob2bVZp2MfZnrHFF2DXlcJcBvVicT7qEW1UXbOG2W7EAhIp0ZSe9BRkCd7rMbGSawbGeurqGdvurtp0DCzIV_X&_nc_zt=23&_nc_ht=scontent-cdg4-2.cdninstagram.com&_nc_gid=XUci8DT80XfRwsB7bctZkg&_nc_ss=7b3a8&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQaFci1fH-ofMkdbW2zlcch8k8UqWHiEkVuWaPkeGY6cCw&oe=6B3946AD
+// https://www.threads.com/@marieclairevn/post/DeGFwxuk2zW/media
 - 00-p45-asian, mag, fash ;; 
 - 00-p45-asian, mag, fash ;; 
 - 00-p45-asian, mag, fash ;; 
@@ -102,8 +103,8 @@ data-1="unknown-Marie Claire-Marie Claire's Vietnam Edition : 2026"
 data-1="unkown-Condé Nast-Condé Nast's Traveller Selection"
 - Dua Lipa ;; 00-p1722-mag ;;  https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/958154094_18658731583027755_8992133150661889733_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjcyODQ1MjE0MjkwMTI1Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQzOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXRoU043Z0cifQ%3D%3D&_nc_ohc=dh9c__kdlacQ7kNvwFTOtLj&_nc_oc=AdruynHBhn7p3gmUvN_UPIE5lOtx9gxxcCKxRX0yhun1xudyVIcfQlYlryF0fQGTgWdFU4tCrbK_fSM8i1YN4j-4&_nc_zt=23&_nc_ht=scontent-cdg4-2.cdninstagram.com&_nc_gid=4XGJaIyj0LFLZ2aqq3ABzg&_nc_ss=7c7a8&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQZwDgH7QT9tLP9I7T8elLy8QuUdJjQQnhyqXmMJUjopCw&oe=6B37E9C7
 // Condé Nast's Traveller jan/feb 2027
-- Dua Lipa ;; 100-l-mag, fash ;; https://i.redd.it/0ghgnrgzfq7i1.jpeg
-- Dua Lipa ;; 100-p-mag, fash ;; https://i.redd.it/rc9octlufq7i1.jpeg
+- Dua Lipa ;; 100-l23-mag, fash ;; https://i.redd.it/0ghgnrgzfq7i1.jpeg
+- Dua Lipa ;; 100-p23-mag, fash ;; https://i.redd.it/rc9octlufq7i1.jpeg
 - Dua Lipa ;; 00-p2735-mag ;; https://i.redd.it/b0jn5tlufq7i1.jpeg
 
 
