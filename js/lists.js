@@ -4,7 +4,7 @@
 
 // 1. Liste des fichiers .txt à charger par main.js
 window.GALLERY_TXT_FILES = [
-    'test.txt',
+    'fktest.txt',
 // 0-120
     
     '0.txt', 
