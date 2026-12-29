@@ -6,7 +6,7 @@
 window.GALLERY_TXT_FILES = [
 // 0-120
     
-    // '0.txt', 
+    '0.txt', 
     'Magazines.txt',
     // '001.txt', '002.txt', '003.txt', '004.txt', 
     // '005.txt', '006.txt', 
@@ -115,4 +115,4 @@ window.MAIN_ACTRESSES = [
     "Valentina Nappi","Vanna Bardot","Vicky Chase","Vina Sky","Violet Myers","Violet Starr"
 ];
 
-console.log("Lists >  Magazines");
+console.log("Lists >  Magazines + 0");
