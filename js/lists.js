@@ -5,10 +5,9 @@
 // 1. Liste des fichiers .txt à charger par main.js
 window.GALLERY_TXT_FILES = [
     'fktest.txt',
-// 0-120
-    
-    '0.txt', 
     'Magazines.txt',
+// 0-120
+    '0.txt', 
     // '001.txt', '002.txt', '003.txt', '004.txt', 
     // '005.txt', '006.txt', 
     // '007.txt', '008.txt', '009.txt', 
@@ -118,4 +117,4 @@ window.MAIN_ACTRESSES = [
     "Valentina Nappi","Vanna Bardot","Vicky Chase","Vina Sky","Violet Myers","Violet Starr"
 ];
 
-console.log("Lists >  Magazines + 0 + Test + 'mag&fash' ");
+console.log("Lists >  why not working??? ");
