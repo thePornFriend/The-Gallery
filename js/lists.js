@@ -4,6 +4,7 @@
 
 // 1. Liste des fichiers .txt à charger par main.js
 window.GALLERY_TXT_FILES = [
+    'test.txt',
 // 0-120
     
     '0.txt', 
@@ -28,9 +29,9 @@ window.GALLERY_TXT_FILES = [
     // VMG/Slayed
         // 'VMG/Slayed_2025_2026.txt',
     // VMG/TUSHY
-        'VMG/Tushy_2017_2018.txt', 
+        // 'VMG/Tushy_2017_2018.txt', 
     // VMG/Vixen
-        'VMG/Vixen_2017_2018.txt',
+        // 'VMG/Vixen_2017_2018.txt',
 ];
 
 // 2. Règles d'auto-tagging
@@ -60,6 +61,7 @@ window.TAG_ABBREVIATIONS = {
     "ahe" : "アヘ顔",
     "bsp": "Beaches & Swimming Pools",
     "surprised": "Surprised Expression",
+    "fash": "Fashion", 
     "fff": "Threesome : Lesbian",
     "3f": "Threesome : Lesbian",
     "3xf": "Threesome : Lesbian",
@@ -68,6 +70,7 @@ window.TAG_ABBREVIATIONS = {
     "ffff": "Foursome : Lesbian",
     "4f": "Foursome : Lesbian",
     "4xf": "Foursome : Lesbian",
+    "mag": "Magazines", 
     "mffm": "Foursome : MFFM",
     "fffm": "Foursome : FFFM",
     "4gb" : "Foursome : Gang Bang", 
