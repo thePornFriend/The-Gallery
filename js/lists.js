@@ -5,7 +5,7 @@
 // 1. Liste des fichiers .txt à charger par main.js
 window.GALLERY_TXT_FILES = [
     'fktest.txt',
-    'data/current_uploades.txt', 
+    'current_uploades.txt', 
     'Magazines.txt',
 // 0-120
     '0.txt', 
@@ -118,4 +118,4 @@ window.MAIN_ACTRESSES = [
     "Valentina Nappi","Vanna Bardot","Vicky Chase","Vina Sky","Violet Myers","Violet Starr"
 ];
 
-console.log("Lists >  Current Uploades !");
+console.log("Lists >  Current Uploades ! 2");
