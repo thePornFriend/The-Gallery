@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <title>Your Porn Gallery</title>
+<!-- Tes nouveaux fichiers CSS -->
+  <link rel="stylesheet" href="css/base.css"> 
+  <link rel="stylesheet" href="css/layout.css?v=2">
+  <link rel="stylesheet" href="css/video.css">
+  <link rel="stylesheet" href="css/lightbox.css">
+  <link rel="stylesheet" href="css/filters.css?v=4">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+ <!-- Bandeaux de scroll (Mobile uniquement) -->
+<div class="scroll-band top">
+  <button id="mobile-filter-btn" class="mobile-filter-btn">Filters</button>
+</div>
+<div class="scroll-band bottom"></div>
+
+<!-- Overlay pour fermer les filtres en cliquant à côté -->
+<div id="filter-overlay" class="filter-overlay"></div>
+ <div class="filter">
+  <div class="filter-sections">
+   <!--<div class="actress-section">
+    <h3>Actresses</h3>
+    <div class="actress-list"></div>
+   </div>-->
+   <div class="actress-section">
+     <div class="actress-header">
+       <div class="heavy-controls">
+         <button id="load-heavy-btn" class="heavy-btn">Load all heavy (<span id="heavy-count-display">0</span>)</button>
+         <label class="heavy-switch" title="Show heavy images in filters">
+           <input type="checkbox" id="toggle-heavy-filters">
+           <span class="slider"></span>
+         </label>
+         <span class="heavy-switch-label">Show</span>
+       </div>
+       <h3>Actresses</h3>
+       <button type="button" class="actress-toggle">See more →</button>
+     </div>
+     <div class="actress-slider">
+       <div class="actress-list actress-list-main"></div>
+       <div class="actress-list actress-list-more"></div>
+     </div>
+   </div>
+   <!-- test : en haut actif |||| Stable : en haut inactif -->
+   <div class="gallery-list">
+    <h3>Gallery Sections</h3>
+    <div class="gallery-search-wrapper">
+     <input
+      type="text"
+      id="gallery-search-input"
+      class="gallery-search-input"
+      placeholder="Rechercher un numéro de galerie (ex : 7, 8-4, 105-2)…"
+      autocomplete="off"
+     >
+     <div id="gallery-suggestions" class="gallery-suggestions"></div>
+    </div>
+    <div id="gallery-labels" class="gallery-labels"></div>
+   </div>
+   <div class="tag-section">
+    <h3>Tags</h3>
+    <div class="tag-list"></div>
+   </div>
+   <div class="prod-section">
+    <h3>Productions & Studios</h3>
+    <div class="prod-list"></div>
+   </div>
+  </div>
+
+  <div class="filter-mode">
+   <label for="filter-mode">Filter-Mode :</label>
+   <select id="filter-mode">
+    <option value="inclusive">Every appearance</option>
+    <option value="exclusive">Only selected filters</option>
+   </select>
+  </div>
+ </div>
+ <div class="gallery" id="gallery">
+
+<!--                                                                                 GIFS
+<iframe src='https://www.redgifs.com/ifr/cleanimpressionablemustang' frameborder='0' scrolling='no' allowfullscreen width='1922' height='1080'></iframe>
+<iframe src='https://www.redgifs.com/ifr/pristinepleasantpinniped' frameborder='0' scrolling='no' allowfullscreen width='608' height='1080'></iframe>
+-->
+
+</div>
+ <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  <img id="lightbox-img" class="zoomable" src="" onclick="toggleZoom(event)">
+ </div>
+ <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // --- GESTION DU SCROLL ET DES FILTRES SUR MOBILE ---
+      const filterBtn = document.getElementById('mobile-filter-btn');
+      const filterModal = document.querySelector('.filter');
+      const filterOverlay = document.getElementById('filter-overlay');
+      
+      let scrollTimeout;
+      let lastScrollY = window.scrollY;
+
+      // 1. Détection du scroll
+      window.addEventListener('scroll', () => {
+        if (window.innerWidth > 768) return; // Rien sur desktop
+
+        const currentScrollY = window.scrollY;
+        
+        if (Math.abs(currentScrollY - lastScrollY) > 5) {
+          document.body.classList.add('is-scrolling');
+          clearTimeout(scrollTimeout);
+          
+          scrollTimeout = setTimeout(() => {
+            document.body.classList.remove('is-scrolling');
+          }, 200);
+        }
+        lastScrollY = currentScrollY;
+      }, { passive: true });
+
+      // 2. Ouverture des filtres
+      if (filterBtn) {
+        filterBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          filterModal.classList.add('active');
+          filterOverlay.classList.add('active');
+          document.body.classList.remove('is-scrolling');
+          document.body.style.overflow = 'hidden'; 
+        });
+      }
+
+      // 3. Fermeture des filtres
+      if (filterOverlay) {
+        filterOverlay.addEventListener('click', () => {
+          filterModal.classList.remove('active');
+          filterOverlay.classList.remove('active');
+          document.body.style.overflow = ''; 
+        });
+      }
+    });
+  </script>
+ <!-- Ordre important ! -->
+ <script src="js/console_notes.js"></script>
+ <script src="js/console-tools.js"></script>
+ <script src="js/state.js"></script>
+ <script src="js/lists.js?v=15"></script>
+ <script src="js/utils.js?v=2"></script>
+ <script src="js/layout.js?v=4"></script>
+ <script src="js/lightbox.js"></script>
+ <script src="js/filters.js?v=3"></script>
+ <script src="js/pre_selection.js?v=1"></script>
+<script src="js/main.js?v=4"></script>
+ <script src="js/scenes.js"></script>
+ <script src="js/debug.js"></script> 
+ <script src="js/debug-dates.js"></script>
+</body>
+</html>
