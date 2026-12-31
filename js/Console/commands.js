@@ -1,14 +1,14 @@
 // ==========================================
-// CONSOLE COMMANDS — v1
-// Usage : cmd("help")
+// CONSOLE COMMANDS — v1.1
+// Usage : cmd("help : 1")
 // ==========================================
 //
 // Commandes disponibles :
-//   help          → liste les commandes
-//   help : 1..4   → topics d'aide (à rédiger)
-//   check         → vérifie si une image existe déjà
-//   show          → affiche un sous-ensemble (colorless, tagless)
-//   restore       → restaure la galerie complète
+//   again              → réaffiche le message de démarrage
+//   help : 1..4        → topics d'aide (à rédiger)
+//   check              → vérifie si une image existe déjà
+//   show               → affiche un sous-ensemble / liste
+//   restore            → restaure la galerie complète
 //
 // ==========================================
 
@@ -37,39 +37,62 @@ function _applyFilter(predicate, label) {
 
 
 // ==========================================
+// MESSAGES (welcome + liste des commandes)
+// ==========================================
+
+function displayWelcome() {
+    console.log(
+        '%c⚡ Commandes prêtes',
+        'color: #00f0ff; font-weight: bold; font-size: 1.1em;'
+    );
+    console.log('  cmd("again")               →  réaffiche ce message');
+    console.log('  cmd("help : 1")            →  topic d\'aide n°1');
+    console.log('  cmd("check : <url>")       →  vérifie si une image existe déjà');
+    console.log('  cmd("show : colorless")    →  affiche les images sans data-clr');
+    console.log('  cmd("show : tagless")      →  affiche les éléments sans data-tag');
+    console.log('  cmd("show : commands")     →  liste toutes les commandes');
+    console.log('  cmd("restore")             →  restaure la galerie complète');
+}
+
+function displayCommands() {
+    let out = '⚡ Commandes disponibles :\n';
+    Object.entries(COMMANDS).forEach(([key, cmd]) => {
+        out += `\n  ${cmd.usage.padEnd(40)} — ${cmd.description}`;
+        if (cmd.examples) {
+            out += '\n' + cmd.examples
+                .map(ex => `      ex: cmd("${ex}")`)
+                .join('\n');
+        }
+    });
+    return out;
+}
+
+
+// ==========================================
 // REGISTRE DES COMMANDES
 // ==========================================
 
 const COMMANDS = {
 
+    again: {
+        description: 'Réaffiche le message de démarrage',
+        usage: 'again',
+        examples: ['again'],
+        run: () => {
+            displayWelcome();
+            return null;
+        }
+    },
+
     help: {
-        description: 'Affiche l\'aide',
-        usage: 'help | help : <topic>',
-        examples: ['help', 'help : 1'],
+        description: 'Affiche un topic d\'aide',
+        usage: 'help : <1-4>',
+        examples: ['help : 1', 'help : 2'],
         run: (arg) => {
-            const topic = (arg || '').trim();
-
-            // Sans argument : liste auto des commandes
-            if (!topic) {
-                let out = '⚡ Commandes disponibles :\n';
-                Object.entries(COMMANDS).forEach(([key, cmd]) => {
-                    out += `\n  ${cmd.usage.padEnd(30)} — ${cmd.description}`;
-                    if (cmd.examples) {
-                        out += '\n' + cmd.examples
-                            .map(ex => `      ex: cmd("${ex}")`)
-                            .join('\n');
-                    }
-                });
-                out += '\n\n📚 Topics d\'aide : 1, 2, 3, 4  →  cmd("help : 1")';
-                return out;
-            }
-
-            // Topic 1..4 (placeholders, à rédiger)
-            const num = topic.replace(/^help\s*:\s*/i, '').trim();
-            if (/^[1-4]$/.test(num)) {
-                return `📄 Topic ${num} — (à rédiger)`;
-            }
-            return `⚠️  Topic inconnu : « ${topic} »   (topics dispo : 1, 2, 3, 4)`;
+            const num = (arg || '').trim();
+            if (!num) return '⚠️  Usage : help : <1-4>   (topics dispo : 1, 2, 3, 4)';
+            if (/^[1-4]$/.test(num)) return `📄 Topic ${num} — (à rédiger)`;
+            return `⚠️  Topic inconnu : « ${num} »   (topics dispo : 1, 2, 3, 4)`;
         }
     },
 
@@ -105,12 +128,12 @@ const COMMANDS = {
     },
 
     show: {
-        description: 'Affiche uniquement un sous-ensemble de la galerie',
-        usage: 'show : <colorless | tagless>',
-        examples: ['show : colorless', 'show : tagless'],
+        description: 'Affiche un sous-ensemble de la galerie / liste les commandes',
+        usage: 'show : <colorless | tagless | again | commands>',
+        examples: ['show : colorless', 'show : tagless', 'show : again', 'show : commands'],
         run: (arg) => {
             const mode = (arg || '').trim().toLowerCase();
-            if (!mode) return '⚠️  Usage : show : <colorless | tagless>';
+            if (!mode) return '⚠️  Usage : show : <colorless | tagless | again | commands>';
 
             if (mode === 'colorless') {
                 return _applyFilter(
@@ -125,7 +148,14 @@ const COMMANDS = {
                     'tagless'
                 );
             }
-            return `⚠️  Mode inconnu : « ${mode} »   (modes : colorless, tagless)`;
+            if (mode === 'again') {
+                displayWelcome();
+                return null;
+            }
+            if (mode === 'commands') {
+                return displayCommands();
+            }
+            return `⚠️  Mode inconnu : « ${mode} »   (modes : colorless, tagless, again, commands)`;
         }
     },
 
@@ -158,19 +188,17 @@ function runCommand(input) {
 
     let action, arg;
     if (trimmed.includes(':')) {
-        // Priorité au séparateur ':' → "show : colorless"
         const idx = trimmed.indexOf(':');
         action = trimmed.slice(0, idx).trim().toLowerCase();
         arg = trimmed.slice(idx + 1).trim();
     } else {
-        // Sinon : premier mot = action, reste = argument
         const parts = trimmed.split(/\s+/);
         action = parts[0].toLowerCase();
         arg = parts.slice(1).join(' ');
     }
 
     const cmd = COMMANDS[action];
-    if (!cmd) return `⚠️  Commande inconnue : « ${action} »   (tape "help")`;
+    if (!cmd) return `⚠️  Commande inconnue : « ${action} »   (tape "cmd('again')")`;
 
     try {
         return cmd.run(arg);
@@ -182,21 +210,12 @@ function runCommand(input) {
 
 
 // ==========================================
-// EXPOSITION GLOBALE (pour la console DevTools)
+// EXPOSITION GLOBALE
 // ==========================================
-window.cmd = runCommand;          // → cmd("help")
-window.runCommand = runCommand;   // alias
+window.cmd = runCommand;
+window.runCommand = runCommand;
 
 // Message de démarrage
-console.log(
-    '%c⚡ Commandes prêtes',
-    'color: #00f0ff; font-weight: bold; font-size: 1.1em;'
-);
-console.log('  cmd("help")                →  liste les commandes');
-console.log('  cmd("help : 1")            →  topic d\'aide n°1');
-console.log('  cmd("check : <url>")       →  vérifie si une image existe déjà');
-console.log('  cmd("show : colorless")    →  affiche les images sans data-clr');
-console.log('  cmd("show : tagless")      →  affiche les éléments sans data-tag');
-console.log('  cmd("restore")             →  restaure la galerie complète');
+displayWelcome();
 
-console.log("console_commands.js > v1");
+console.log("console_commands.js > v1.1");
