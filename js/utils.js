@@ -474,16 +474,15 @@ function autoPopulateDatasets(images) {
     if (!img.dataset.gallery || !img.dataset.actress) {
       extractDataFromURL(img);
     }
-
     // Filet de sécurité global
     if (!img.dataset.orientation) img.dataset.orientation = "landscape";
     if (!img.dataset.shape) img.dataset.shape = "defaultShape";
-
-    // ⬇⬇⬇ AJOUT ICI : On normalise le tag dès le chargement ⬇⬇⬇
     if (img.dataset.tag) {
         img.dataset.tag = normalizeTags(img.dataset.tag);
     }
-    // ⬆⬆⬆ FIN DE L'AJOUT ⬆⬆⬆
+    if (!img.dataset.date || img.dataset.date.trim().toLowerCase() === 'd_null') {
+        img.dataset.date = 'd_null';
+    }
   });
 }
 
