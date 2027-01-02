@@ -37,7 +37,7 @@ function openScenesModal(title, filteredImages) {
                 images: [] 
             });
         }
-        scenesMap.get(key).images.push(img);
+        scenesMap.get(col).images.push(img);
     });
 
     const scenesArray = Array.from(scenesMap.values());
@@ -196,4 +196,4 @@ function showScenesForActress(actressName) {
     openScenesModal(`${formattedName} appears in :`, actressImages);
 }
 
-console.log("");
+console.log("Opens again");
