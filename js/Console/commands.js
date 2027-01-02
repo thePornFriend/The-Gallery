@@ -1,10 +1,11 @@
 // ==========================================
-// CONSOLE COMMANDS — v1.1
+// CONSOLE COMMANDS — v1.2
 // Usage : cmd("help : 1")
 // ==========================================
 //
 // Commandes disponibles :
 //   again              → réaffiche le message de démarrage
+//   to-do              → affiche les to-do (tout ou une section)
 //   help : 1..4        → topics d'aide (à rédiger)
 //   check              → vérifie si une image existe déjà
 //   show               → affiche un sous-ensemble / liste
@@ -46,6 +47,8 @@ function displayWelcome() {
         'color: #00f0ff; font-weight: bold; font-size: 1.1em;'
     );
     console.log('  cmd("again")               →  réaffiche ce message');
+    console.log('  cmd("to-do")               →  affiche tous les to-do');
+    console.log('  cmd("to-do : 3")           →  affiche la section 3');
     console.log('  cmd("help : 1")            →  topic d\'aide n°1');
     console.log('  cmd("check : <url>")       →  vérifie si une image existe déjà');
     console.log('  cmd("show : colorless")    →  affiche les images sans data-clr');
@@ -80,6 +83,47 @@ const COMMANDS = {
         examples: ['again'],
         run: () => {
             displayWelcome();
+            return null;
+        }
+    },
+
+    'to-do': {
+        description: 'Affiche les to-do (tout ou une section)',
+        usage: 'to-do | to-do : <N>',
+        examples: ['to-do', 'to-do : 3'],
+        run: async (arg) => {
+            let text;
+            try {
+                const res = await fetch('data/to-do-list.txt');
+                if (!res.ok) return `⚠️  Fichier introuvable : data/to-do-list.txt (${res.status})`;
+                text = await res.text();
+            } catch (err) {
+                return `⚠️  Erreur de chargement : ${err.message}`;
+            }
+
+            // Split sur le marqueur "// to-do"
+            const blocks = text.split('// to-do').slice(1).map(b => b.trim()).filter(Boolean);
+
+            if (blocks.length === 0) return '⚠️  Aucun bloc to-do trouvé dans le fichier';
+
+            const n = (arg || '').trim();
+
+            // Sans argument : tout afficher
+            if (!n) {
+                blocks.forEach((b, i) => {
+                    console.log(`%c━━━ to-do #${i + 1} ━━━`, 'color: #ffc0cb; font-weight: bold;');
+                    console.log(b);
+                });
+                return `📋 ${blocks.length} bloc(s) affiché(s)`;
+            }
+
+            // Avec argument : section N
+            const idx = parseInt(n, 10);
+            if (isNaN(idx) || idx < 1 || idx > blocks.length) {
+                return `⚠️  Index invalide : « ${n} »   (1 à ${blocks.length})`;
+            }
+            console.log(`%c━━━ to-do #${idx} ━━━`, 'color: #ffc0cb; font-weight: bold;');
+            console.log(blocks[idx - 1]);
             return null;
         }
     },
@@ -218,4 +262,4 @@ window.runCommand = runCommand;
 // Message de démarrage
 displayWelcome();
 
-console.log("console_commands.js > v1.1");
+console.log("console_commands.js > v1.2");
