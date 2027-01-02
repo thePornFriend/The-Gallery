@@ -100,3 +100,26 @@ pool        : all        = union des collectionActresses de la collection
 pas de "with" (selected = default)
 chaque groupe (defaults, tops) listé par ordre alphabétique
 5 defaults → 0 top ; 3 defaults → 2 tops
+
+
+// to-do 
+création   : à l'endroit du code où on liste toutes les actrices de la galerie
+             avec leur nombre d'images (filters.js, autour de createCounts)
+
+source des noms  : collectionActresses (TOUTES, y compris (-) et (+))
+                   → toute actrice connue a une entrée dans le ranking
+valeur (count)   : nombre d'images où l'actrice est dans dataset.actress (visible only)
+                   → une image où elle est (-) ou (+) n'est PAS comptée à son nom
+
+tri        : count desc, puis alphabétique (tie-break)
+             PAS d'ex-aequo → positions strictes 1..N
+             count = 0 → tout en bas du ranking ; plusieurs à 0 → alphabétique entre elles
+
+stockage   : window.ACTRESS_RANKING = [{ name, count, position }, …]
+
+usage      : dans scenesModal constructed :
+             candidates = all \ defaults, triés par position ranking (asc)
+             tops = premiers (5 - |defaults|) de candidates
+             → le ranking sert à SÉLECTIONNER les tops, l'affichage reste alphabétique
+
+predefined : inchangé pour l'instant (toutes les actrices, pas de limite)
