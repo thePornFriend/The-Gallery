@@ -48,7 +48,7 @@ function displayWelcome() {
     );
     console.log('  cmd("again")               →  réaffiche ce message');
     console.log('  cmd("to-do")               →  affiche tous les to-do');
-    console.log('  cmd("to-do : 3")           →  affiche la section 3');
+    console.log('  cmd("to-do : <number>")    →  affiche le paragraphe indiqué');
     console.log('  cmd("help : 1")            →  topic d\'aide n°1');
     console.log('  cmd("check : <url>")       →  vérifie si une image existe déjà');
     console.log('  cmd("show : colorless")    →  affiche les images sans data-clr');
