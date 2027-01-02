@@ -1,1 +1,102 @@
+// to-do
+formats supportés : dd/mm/yyyy | mm/yyyy | yyyy
+normalizeDate(x)   → canonique pour clé : "yyyy-m-d" | "yyyy-m" | "yyyy" | raw.toLowerCase()
+parseDate(x)       → { formatted, timestamp, granularity: 'day'|'month'|'year'|null, year, month, day }
+looksLikeDate(x)   → true si un des 3 formats
+display            → affiche SEULEMENT ce qui est dans la data (pas de jour/mois inventé)
+                     "08/2014" → "August 2014" ; "2025" → "2025"
+timestamp          → interne pour tri uniquement (1er du mois/année), jamais affiché
+une seule fonction parseDate dans utils.js (remplace formatDateForDisplay + parseDateToEnglish)
 
+
+// to-do
+d_null = date valide, plus petite que tout (timestamp -Infinity, granularity null, formatted "...")
+normalisation : "pas de date" et "d_null" → même token canonique d_null (partout, y compris <img>)
+predefined : date d_null → affiche "..." à l'endroit de la date (lightbox + modale)
+constructed : d_null est TOUJOURS dateMin → "... - 15 March 2024" (pas de →, pas de préfixe commun)
+dateMin = dateMax = d_null → "... : Titre"
+
+
+// to-do
+openScenesModal regroupe par OBJET _collection (référence), plus de re-clé
+suppression de : const key = [col.title, col.date, col.studio].join('::')
+scenesMap.set(col, …) / scenesMap.get(col) / scenesMap.has(col)
+→ 1 _collection = 1 entrée modale = 1 entrée lightbox (zéro contradiction)
+
+
+// to-do
+showScenesForActress filtre sur collectionActresses (inclut (-) et (+)), fallback dataset.actress
+→ clic actrice montre TOUTES les images où elle apparaît (visible, (+), (-))
+filtre (filters.js) reste sur dataset.actress → (-) continue d'exclure dans la grille
+predefined et constructed : comportement identique
+
+
+// to-do
+predefined  = ce qui existe aujourd'hui (clé actuelle : actresses::studio::series::date::title)
+constructed = nouvelles collections construites au parsing raw txt
+ cousins : même structure _collection, lus et exploités pareil par lightbox/scenes
+ identité  = contenu de defaultData1 (data-1="...")
+  deux blocs avec même defaultData1 (même fichier ou pas) → UNE seule collection
+ type global : au moins une ligne avec quotes "..." dans l'ensemble des blocs → constructed
+               sinon → predefined
+ rétroactif : lignes sans quotes dans un bloc constructed en font partie quand même
+ base vide data-1="" = defaultData1 valide (une constructed à base vide)
+
+ 
+// to-do
+ligne constructed :
+  - "quotes" ; (actresses) ; data-2 ; data-clr ; URL
+blocs OBLIGATOIRES : data-2 + URL (comme predefined)
+bloc 0 "..."  : optionnel → data-1 partiel de la ligne (même format que data-1)
+bloc 1 (...)  : optionnel → actrices ; (+)xxx | (-)xxx | ()xxx
+                ()xxx = introduit sans mod (équivaut à name_xxx dans data-1)
+                () vide autorisé (garde la logique "bloc qui commence par (")
+détection constructed : au moins un " dans un bloc data-1= → bloc construit
+
+
+// to-do
+(x)    dans "..." uniquement, jamais dans (...) ; casse indifférente ; réservé constructed
+ré-inclut UNIQUEMENT les actrices de la base defaultData1 (pas studio/date/titre/etc.)
+ sans actrice spécifiée sur la ligne → base actrices auto-incluses
+ avec actrice(s) spécifiée(s)       → base actrices exclue par défaut ; (x) ré-inclut
+(-)(x) → base actrices ré-inclues avec marqueur (-)
+(+)(x) → base actrices ré-inclues avec marqueur (+)
+(x) ne doit pas être confondu avec une actrice nommée "x" → détecté AVANT parseActressField
+
+
+// to-do
+base defaultData1 = défaut par champ (actrices, studio, série, date, titre, sous-titre)
+ligne quotes     = override par champ pour CETTE image uniquement (interprétation A)
+(x)              = actrices base uniquement (les autres champs s'appliquent toujours par défaut)
+collection       = union des valeurs effectives (après merge) de toutes les images
+                   → peut avoir plusieurs studios, dates, titres, séries, actrices
+un objet collection unique (pas de Map séparée), un flag type éventuel
+
+
+// to-do
+tri          : par date la plus récente (comparateur : timestamp, puis précision day>month>year)
+dateMin/Max  : calculés avec ce comparateur complet
+affichage    : min === max      → "<date> : <Titre>"
+               imbriqué         → "<dateMin> → <dateMax> : <Titre>"
+               non imbriqué     → "<dateMin> – <dateMax> : <Titre>"
+imbriqué     = max plus précis ET partage le préfixe grossier de min
+               "2024" + "March 2024" → imbriqué ; "2024" + "March 2026" → non
+               "March 2024" + "15 March 2024" → imbriqué
+               "January 2024" + "March 2024" → non imbriqué
+d_null       : toujours dateMin → "... - March 2024" (jamais →)
+aucune date  : "... : Titre" (min = max = d_null)
+titre        : "Titre par défaut" = defaults.title
+rien entre parenthèses (pas d'actrices)
+
+
+// to-do
+pool        : all        = union des collectionActresses de la collection
+              defaults   = actresses de defaultData1 ∪ selectedActress (si modale actrice) → alpha, dédup
+              candidates = all \ defaults, triés par position ranking (asc)
+              tops       = premiers (5 - |defaults|) de candidates
+              display    = alpha_sort(defaults + tops), max 5
+              si |all| > 5 → append "..."   (sans guillemets)
+
+pas de "with" (selected = default)
+chaque groupe (defaults, tops) listé par ordre alphabétique
+5 defaults → 0 top ; 3 defaults → 2 tops
