@@ -69,6 +69,19 @@ function looksLikeDate(block) {
 const DATE_MONTHS = ["January","February","March","April","May","June",
                      "July","August","September","October","November","December"];
 
+  // Cette fonction ignore les zéros inutiles (ex: 01/03/2026 et 1/3/2026 deviennent 2026-3-1)
+function normalizeDate(dateStr) {
+    if (!dateStr) return "no-date";
+    const s = dateStr.trim();
+    let m = s.match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/);
+    if (m) return `${m[3]}-${parseInt(m[2], 10)}-${parseInt(m[1], 10)}`; // yyyy-m-d
+    m = s.match(/^(\d{1,2})\s*\/\s*(\d{4})$/);
+    if (m) return `${m[2]}-${parseInt(m[1], 10)}`;                        // yyyy-m
+    m = s.match(/^(\d{4})$/);
+    if (m) return m[1];                                                    // yyyy
+    return s.toLowerCase();
+}
+
 function parseDate(dateStr) {
     if (!dateStr) return { formatted: "Unknown date", timestamp: 0 };
     const s = dateStr.trim();
@@ -375,20 +388,6 @@ function applyCombinedData(img) {
 
 function buildCollections(images) {
   const collections = new Map();
-
-  // Cette fonction ignore les zéros inutiles (ex: 01/03/2026 et 1/3/2026 deviennent 2026-3-1)
-  function normalizeDate(dateStr) {
-    if (!dateStr) return "no-date";
-    // Regex : accepte 1 ou 2 chiffres pour le jour et le mois, et 4 pour l'année
-    const match = dateStr.trim().match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/);
-    if (match) {
-        const day = parseInt(match[1], 10);
-        const month = parseInt(match[2], 10);
-        const year = match[3];
-        return `${year}-${month}-${day}`; // Renvoie "2026-3-1"
-    }
-    return dateStr.toLowerCase(); // Si ce n'est pas une date, on garde le texte brut
-  }
 
   images.forEach(img => {
     if (!img.dataset.title && !img.dataset.collectionActresses) return;
