@@ -28,10 +28,9 @@ function openScenesModal(title, filteredImages) {
     filteredImages.forEach(img => {
         if (!img._collection) return;
         const col = img._collection;
-        const key = [col.title, col.date, col.studio].join('::');
         
-        if (!scenesMap.has(key)) {
-            scenesMap.set(key, { 
+        if (!scenesMap.has(col)) {
+            scenesMap.set(col, { 
                 title: col.title || "Untitled or unknown title", 
                 dateStr: col.date, 
                 actresses: Array.from(col.actresses).join(', '),
