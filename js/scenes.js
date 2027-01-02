@@ -2,24 +2,12 @@
 // LIGHTBOX DES SCÈNES (PAR STUDIO OU ACTRICE)
 // ==========================================
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// NOTE : les fonctions parseDate / normalizeDate / DATE_MONTHS vivent dans utils.js.
+// scenes.js n'a plus de copie locale du parsing de date.
 
-// Traduit dd/mm/yyyy en "d Month yyyy" et renvoie un timestamp pour le tri
-function parseDateToEnglish(dateStr) {
-    if (!dateStr) return { formatted: "Unknown date", timestamp: 0 };
-    const match = dateStr.trim().match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/);
-    if (!match) return { formatted: dateStr, timestamp: 0 }; 
-    
-    const day = parseInt(match[1], 10);
-    const month = parseInt(match[2], 10);
-    const year = parseInt(match[3], 10);
-    
-    const monthName = MONTHS[month - 1] || "";
-    const formatted = `${day} ${monthName} ${year}`;
-    const timestamp = new Date(year, month - 1, day).getTime();
-    
-    return { formatted, timestamp };
-}
+// Ordre de précision (pour le tri à timestamp égal) :
+// day > month > year > null
+const DATE_PRECISION_ORDER = { day: 2, month: 1, year: 0 };
 
 // --- FONCTION GÉNÉRIQUE POUR CONSTRUIRE LA MODALE ---
 function openScenesModal(title, filteredImages) {
@@ -29,6 +17,8 @@ function openScenesModal(title, filteredImages) {
         if (!img._collection) return;
         const col = img._collection;
         
+        // Plus de re-clé : on regroupe directement par l'objet collection
+        // (les collections sont uniques et bien définies par buildCollections)
         if (!scenesMap.has(col)) {
             scenesMap.set(col, { 
                 title: col.title || "Untitled or unknown title", 
@@ -42,16 +32,35 @@ function openScenesModal(title, filteredImages) {
 
     const scenesArray = Array.from(scenesMap.values());
     scenesArray.forEach(scene => {
-        const parsed = parseDateToEnglish(scene.dateStr);
+        const parsed = parseDate(scene.dateStr);
         scene.formattedDate = parsed.formatted;
         scene.timestamp = parsed.timestamp;
+        scene.granularity = parsed.granularity;
     });
     
-    // Tri : Du plus récent au plus ancien. Les dates inconnues (0) à la fin.
+    // Tri : du plus récent au plus ancien.
+    //   - dates valides    : timestamp desc, puis précision (day > month > year) à timestamp égal
+    //   - dates inconnues  : timestamp === 0        → après les dates valides
+    //   - d_null           : timestamp === -Infinity → tout à la fin
     scenesArray.sort((a, b) => {
-        if (a.timestamp === 0) return 1;
-        if (b.timestamp === 0) return -1;
-        return b.timestamp - a.timestamp;
+        const aNull = a.timestamp === -Infinity;
+        const bNull = b.timestamp === -Infinity;
+        if (aNull && bNull) return 0;
+        if (aNull) return 1;
+        if (bNull) return -1;
+
+        const aUnknown = a.timestamp === 0;
+        const bUnknown = b.timestamp === 0;
+        if (aUnknown && bUnknown) return 0;
+        if (aUnknown) return 1;
+        if (bUnknown) return -1;
+
+        if (a.timestamp !== b.timestamp) return b.timestamp - a.timestamp;
+
+        // timestamp égal → tie-break par précision (plus précis = plus récent)
+        const aP = DATE_PRECISION_ORDER[a.granularity] ?? -1;
+        const bP = DATE_PRECISION_ORDER[b.granularity] ?? -1;
+        return bP - aP;
     });
 
     let modal = document.getElementById('scenes-modal');
@@ -157,7 +166,7 @@ function showScenesForStudio(studioName) {
     const allMedia = window.backupAllMedia || Array.from(document.querySelectorAll('#gallery img'));
     const studioImages = allMedia.filter(el => {
         if (el.tagName.toLowerCase() !== 'img') return false;
-        // ⬇⬇⬇ CORRECTION : On ignore les images non chargées ⬇⬇⬇
+        // ⬇⬇⬇ On ignore les images non chargées ⬇⬇⬇
         if (el.hasAttribute('data-src')) return false; 
         
         const studios = (el.dataset.studio || '').toLowerCase().split(',').map(s => s.trim());
@@ -178,10 +187,12 @@ function showScenesForActress(actressName) {
     const cleanName = displayName.toLowerCase();
     
     // 3. On filtre les images
+    // ⬇⬇⬇ Source complète : collectionActresses inclut (-) et (+),
+    //     fallback sur dataset.actress si absent (images sans data-1).
     const allMedia = window.backupAllMedia || Array.from(document.querySelectorAll('#gallery img'));
     const actressImages = allMedia.filter(el => {
         if (el.tagName.toLowerCase() !== 'img') return false;
-        // ⬇⬇⬇ CORRECTION : On ignore les images non chargées ⬇⬇⬇
+        // ⬇⬇⬇ On ignore les images non chargées ⬇⬇⬇
         if (el.hasAttribute('data-src')) return false; 
 
         const rawActs = el.dataset.collectionActresses || el.dataset.actress || '';
@@ -196,4 +207,4 @@ function showScenesForActress(actressName) {
     openScenesModal(`${formattedName} appears in :`, actressImages);
 }
 
-console.log("Opens again");
+console.log("new dating logic");
