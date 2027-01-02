@@ -4,6 +4,7 @@
 // 1. UTILITAIRES DE PARSING ET DE TRI
 //    - sortImages : Trie les images par numéro de galerie.
 //    - looksLikeDate : Détecte si un bloc de texte est une date.
+//    - parseDate : Parse une date (dd/mm/yyyy, mm/yyyy, yyyy) en { formatted, timestamp }.
 //    - parseActressField : Extrait les noms d'actrices et gère les préfixes (+) et (-).
 //    - splitTopLevel : Découpe une chaîne par un séparateur en ignorant ce qui est entre parenthèses.
 //    - unescapeDash : Remplace les "&dash" par des tirets.
@@ -58,9 +59,44 @@ function sortImages(images) {
 function looksLikeDate(block) {
   const b = block.trim();
   if (/^\d{4}$/.test(b)) return true;
+  if (/^\d{1,2}\s*\/\s*\d{4}$/.test(b)) return true;              // NEW: mm/yyyy
+  if (/^\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{4}$/.test(b)) return true; // NEW: dd/mm/yyyy
   if (/^\d{1,2}\s+[a-zà-ÿ]+\s+\d{4}$/i.test(b)) return true;
   if (/^[a-zà-ÿ]+\s+\d{4}$/i.test(b)) return true;
   return false;
+}
+
+const DATE_MONTHS = ["January","February","March","April","May","June",
+                     "July","August","September","October","November","December"];
+
+function parseDate(dateStr) {
+    if (!dateStr) return { formatted: "Unknown date", timestamp: 0 };
+    const s = dateStr.trim();
+
+    // dd/mm/yyyy
+    let m = s.match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/);
+    if (m) {
+        const day = parseInt(m[1], 10), month = parseInt(m[2], 10), year = parseInt(m[3], 10);
+        if (month >= 1 && month <= 12)
+            return { formatted: `${day} ${DATE_MONTHS[month - 1]} ${year}`,
+                     timestamp: new Date(year, month - 1, day).getTime() };
+    }
+    // mm/yyyy
+    m = s.match(/^(\d{1,2})\s*\/\s*(\d{4})$/);
+    if (m) {
+        const month = parseInt(m[1], 10), year = parseInt(m[2], 10);
+        if (month >= 1 && month <= 12)
+            return { formatted: `${DATE_MONTHS[month - 1]} ${year}`,
+                     timestamp: new Date(year, month - 1, 1).getTime() };
+    }
+    // yyyy
+    m = s.match(/^(\d{4})$/);
+    if (m) {
+        const year = parseInt(m[1], 10);
+        return { formatted: `${year}`,
+                 timestamp: new Date(year, 0, 1).getTime() };
+    }
+    return { formatted: s, timestamp: 0 };
 }
 
 function parseActressField(raw) {
@@ -564,4 +600,4 @@ function hueSimilarity(h1, h2) {
   return 100 * (1 - d / 180);
 }
 
-console.log("New Shape !");
+console.log("dates");
