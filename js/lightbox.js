@@ -67,18 +67,7 @@ function enableZoomDrag() {
     return `${list.slice(0, -1).join(", ")} & ${list[list.length - 1]}`;
   }
 
-  function formatDateForDisplay(dateStr) {
-    if (!dateStr) return "";
-    const match = dateStr.trim().match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/);
-    if (match) {
-        const day = parseInt(match[1], 10);
-        const month = parseInt(match[2], 10);
-        const year = match[3];
-        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        return `${day} ${months[month - 1]} ${year}`;
-    }
-    return dateStr; 
-  }
+
 
   function generateDescription(media) {
     const galleryId = media.dataset.gallery || "—";
@@ -142,7 +131,7 @@ function enableZoomDrag() {
       collectionPreviewIndex = 0;
     }
 
-    const formattedDate = formatDateForDisplay(col.date);
+    const formattedDate = parseDate(col.date).formatted;
     const titleLine = col.series ? `${col.title} (${col.series})` : col.title;
     
     collectionTitle.innerHTML = col.subtitle ? `${titleLine} : ${col.subtitle}` : titleLine;
@@ -509,4 +498,4 @@ function enableZoomDrag() {
   });
 }
 
-console.log("");
+console.log("New date logic!");
