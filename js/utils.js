@@ -4,7 +4,8 @@
 // 1. UTILITAIRES DE PARSING ET DE TRI
 //    - sortImages : Trie les images par numéro de galerie.
 //    - looksLikeDate : Détecte si un bloc de texte est une date.
-//    - parseDate : Parse une date (dd/mm/yyyy, mm/yyyy, yyyy) en { formatted, timestamp }.
+//    - normalizeDate : Canonise une date (dd/mm/yyyy, mm/yyyy, yyyy, d_null) pour la clé.
+//    - parseDate : Parse une date → { formatted, timestamp, granularity, year, month, day }.
 //    - parseActressField : Extrait les noms d'actrices et gère les préfixes (+) et (-).
 //    - splitTopLevel : Découpe une chaîne par un séparateur en ignorant ce qui est entre parenthèses.
 //    - unescapeDash : Remplace les "&dash" par des tirets.
@@ -59,8 +60,8 @@ function sortImages(images) {
 function looksLikeDate(block) {
   const b = block.trim();
   if (/^\d{4}$/.test(b)) return true;
-  if (/^\d{1,2}\s*\/\s*\d{4}$/.test(b)) return true;              // NEW: mm/yyyy
-  if (/^\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{4}$/.test(b)) return true; // NEW: dd/mm/yyyy
+  if (/^\d{1,2}\s*\/\s*\d{4}$/.test(b)) return true;
+  if (/^\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{4}$/.test(b)) return true;
   if (/^\d{1,2}\s+[a-zà-ÿ]+\s+\d{4}$/i.test(b)) return true;
   if (/^[a-zà-ÿ]+\s+\d{4}$/i.test(b)) return true;
   return false;
@@ -69,22 +70,29 @@ function looksLikeDate(block) {
 const DATE_MONTHS = ["January","February","March","April","May","June",
                      "July","August","September","October","November","December"];
 
-  // Cette fonction ignore les zéros inutiles (ex: 01/03/2026 et 1/3/2026 deviennent 2026-3-1)
+// Canonise une date pour la clé de collection (dédup).
+// Retourne "yyyy-m-d" | "yyyy-m" | "yyyy" | "d_null" | texte brut lowercasé.
 function normalizeDate(dateStr) {
-    if (!dateStr) return "no-date";
+    if (!dateStr) return "d_null";
     const s = dateStr.trim();
+    if (!s || s.toLowerCase() === "d_null") return "d_null";
     let m = s.match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/);
-    if (m) return `${m[3]}-${parseInt(m[2], 10)}-${parseInt(m[1], 10)}`; // yyyy-m-d
+    if (m) return `${m[3]}-${parseInt(m[2], 10)}-${parseInt(m[1], 10)}`;
     m = s.match(/^(\d{1,2})\s*\/\s*(\d{4})$/);
-    if (m) return `${m[2]}-${parseInt(m[1], 10)}`;                        // yyyy-m
+    if (m) return `${m[2]}-${parseInt(m[1], 10)}`;
     m = s.match(/^(\d{4})$/);
-    if (m) return m[1];                                                    // yyyy
+    if (m) return m[1];
     return s.toLowerCase();
 }
 
+// Parse une date → { formatted, timestamp, granularity, year, month, day }.
+// timestamp : interne (tri uniquement), jamais affiché. d_null = -Infinity.
+// granularity : 'day' | 'month' | 'year' | null (null = d_null ou texte brut).
 function parseDate(dateStr) {
-    if (!dateStr) return { formatted: "Unknown date", timestamp: 0 };
+    const NULL_DATE = { formatted: "...", timestamp: -Infinity, granularity: null, year: null, month: null, day: null };
+    if (!dateStr) return NULL_DATE;
     const s = dateStr.trim();
+    if (!s || s.toLowerCase() === "d_null") return NULL_DATE;
 
     // dd/mm/yyyy
     let m = s.match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/);
@@ -92,7 +100,8 @@ function parseDate(dateStr) {
         const day = parseInt(m[1], 10), month = parseInt(m[2], 10), year = parseInt(m[3], 10);
         if (month >= 1 && month <= 12)
             return { formatted: `${day} ${DATE_MONTHS[month - 1]} ${year}`,
-                     timestamp: new Date(year, month - 1, day).getTime() };
+                     timestamp: new Date(year, month - 1, day).getTime(),
+                     granularity: 'day', year, month, day };
     }
     // mm/yyyy
     m = s.match(/^(\d{1,2})\s*\/\s*(\d{4})$/);
@@ -100,16 +109,19 @@ function parseDate(dateStr) {
         const month = parseInt(m[1], 10), year = parseInt(m[2], 10);
         if (month >= 1 && month <= 12)
             return { formatted: `${DATE_MONTHS[month - 1]} ${year}`,
-                     timestamp: new Date(year, month - 1, 1).getTime() };
+                     timestamp: new Date(year, month - 1, 1).getTime(),
+                     granularity: 'month', year, month, day: null };
     }
     // yyyy
     m = s.match(/^(\d{4})$/);
     if (m) {
         const year = parseInt(m[1], 10);
         return { formatted: `${year}`,
-                 timestamp: new Date(year, 0, 1).getTime() };
+                 timestamp: new Date(year, 0, 1).getTime(),
+                 granularity: 'year', year, month: null, day: null };
     }
-    return { formatted: s, timestamp: 0 };
+    // fallback : texte brut (on garde la casse d'origine)
+    return { formatted: s, timestamp: 0, granularity: null, year: null, month: null, day: null };
 }
 
 function parseActressField(raw) {
@@ -599,4 +611,4 @@ function hueSimilarity(h1, h2) {
   return 100 * (1 - d / 180);
 }
 
-console.log("dates");
+console.log("Nouvelle logique dates");
