@@ -185,7 +185,8 @@ function showScenesForActress(actressName) {
         // ⬇⬇⬇ CORRECTION : On ignore les images non chargées ⬇⬇⬇
         if (el.hasAttribute('data-src')) return false; 
 
-        const acts = (el.dataset.actress || '').toLowerCase().split(',').map(n => n.trim());
+        const rawActs = el.dataset.collectionActresses || el.dataset.actress || '';
+        const acts = rawActs.toLowerCase().split(',').map(n => n.trim());
         return acts.some(a => {
             const cleanA = a.replace(/^\(|\)$/g, ''); 
             return cleanA === cleanName || a === cleanName;
